@@ -5,8 +5,8 @@ from zoneinfo import ZoneInfo
 path=pathlib.Path("news.json")
 try: old=json.loads(path.read_text(encoding="utf-8"))
 except (OSError, ValueError): old={}
-categories=old.get("categories",{})
-queries={"国内":None,"IT":"IT テクノロジー","VR":"VR XR VRChat","ゲーム":"ゲーム 新作"}
+queries={"IT":"IT OR AI OR テクノロジー OR 半導体 OR セキュリティ when:7d","VR":"VR OR XR OR VRChat OR Meta Quest OR SteamVR when:7d"}
+categories={k:v for k,v in old.get("categories",{}).items() if k in queries}
 success=0
 for category, query in queries.items():
     url="https://news.google.com/rss"+("/search?q="+urllib.parse.quote(query)+"&" if query else "?")+"hl=ja&gl=JP&ceid=JP:ja"
