@@ -1,300 +1,152 @@
 {
-  "updated": "2026-12-01T14:13:39.361890+00:00",
+  "updated": "2026-12-01T14:16:11.026737+00:00",
   "categories": {
-    "国内": [
-      {
-        "title": "馬喰町駅突き落とし死亡事件で逮捕の男「ホームドアない駅選んだ」…新日本橋駅では乗客多くて降りられず - 読売新聞",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QMkQ3UV9TM3hFS3pHY3VuNWE2RmNoNkdYdEdKWmFNZFBVQUctNWV3ZXphb0p3aEdRTEpOX0QwYnZVMVI3ZHphR3I3b0t0Z1RPX0JTbG9nUXJVeXFvVUEzNXd4WWJfZVpMRVB2Z0pXV0wzdw?oc=5",
-        "source": "読売新聞",
-        "date": "12/01 21:37"
-      },
-      {
-        "title": "衆院・比例定数31削減法案、賛成多数で可決 戦後最大の削減幅 - 毎日新聞",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xU2Y3MndSSVJPTUpuckRRSzJRSjBzb0JMQU9BLTJNUmZwZDZKbU8yejdWaUZSeXo2QmtJTnBhWXh3eFR3dTBjSG9OQWFzaFhnSENKdUtpTXRXV1JleDd3SG1rcU00SXh2?oc=5",
-        "source": "毎日新聞",
-        "date": "12/01 14:01"
-      },
-      {
-        "title": "金正恩氏が北京到着 国賓として - Yahoo!ニュース",
-        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Mdlo0SUtmUjZZX0ZDRkpUczlpWFluQ3psU0lKYXFoMVlsVlNwcGNTTU5sb0pGYnVsZm9GRzFJbXFDdTdnczJ0MERLOHFRRjJy?oc=5",
-        "source": "Yahoo!ニュース",
-        "date": "12/01 16:18"
-      },
-      {
-        "title": "【速報】中国、対日ビザ免除の2年延長を発表 - 47NEWS",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ZeXFTaERvNVR5dG9TSmVvOWxwYl9BalZDYlBXV3hPT3hyMzA4Y24wT0lrS002MVNhZ19NVlJWMGJmOGdFUi1ZX1JNSQ?oc=5",
-        "source": "47NEWS",
-        "date": "12/01 16:57"
-      },
-      {
-        "title": "「マンジャロ」出荷一部制限へ イーライリリー、ダイエット目的抑制 - 日本経済新聞",
-        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55YWpjaWdKVk1ZVEZ1bll4aXNXMXFybGNmX09YbURLVGFUOURqaEM1TTluTHlSUGtTQjVYbDFFWWdiZVVxUDVzZzJESkpNQURhZWkyR1FmUjVjcURMSVpBVmlWZkIwUXVSamJYYg?oc=5",
-        "source": "日本経済新聞",
-        "date": "12/01 18:03"
-      },
-      {
-        "title": "日本で独自に発展した「書道」、ユネスコ無形文化遺産に登録決定…会場で書家の廣瀬光汰さんが実演 - 読売新聞",
-        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BV0pnU3RjTXg3Zk9ab2RZbVczTVVIWG1PVTN3dFBTREtpRmVmUHJmUHR3Z1JoOW9sOVprekFxdUpiSDVhVTJkSTBWSVlKREY4M2VDZFAtRUp5dGlWb2RGZTJIV2Q?oc=5",
-        "source": "読売新聞",
-        "date": "12/01 20:49"
-      },
-      {
-        "title": "交際相手の２２歳女性殺害か、容疑の３６歳男を逮捕…以前に交際巡り千葉県警に相談 - 読売新聞",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE92RHRNYmo3MW5TN2NBcGNTLWF4NzVrWDFQQ1FoSkE2WFFnNUlqV2hvWXQ1QXhRUTYtYzduNjYtYm9WOFU2VmZDQUlKakI1WF80YTRycWc2cFhpT1hScXhpbDVIUEwxWkFxOGEzbnM5d05Mdw?oc=5",
-        "source": "読売新聞",
-        "date": "12/01 19:59"
-      },
-      {
-        "title": "【速報】中国籍の男に無期懲役判決「人命への配慮一切ない」 挙式を1か月後に控えた店員殺害 大阪・心斎橋の宝飾店強盗殺人 大阪地裁 - Yahoo!ニュース",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1jN3UtNC1mRkJ4R1VLbnB0OUpYcGxXVHdpSHF0ckVheGMyZlNabFVkT0VEWGxtZVNRdW9IYWJoZjY2Z1gtNzNOcVBwRlg0ZTBoeFk3NlZScEJXekF5ajRMVF9tSWQyY1hQYmExYm4zRHNVMjNKLTJ0VzRnS0ZxMFU?oc=5",
-        "source": "Yahoo!ニュース",
-        "date": "12/01 15:03"
-      },
-      {
-        "title": "重体の母 ベビーカーの子守ったか - Yahoo!ニュース",
-        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBXdElzbnpuYlhGS3lqb0R1WDdESXotWlhTX2ZsVjdWeUo1NVRjQmRPZmppOUYycGRUM05Rc0o1dVdvWFk5VHlLUDRtU21lWUdI?oc=5",
-        "source": "Yahoo!ニュース",
-        "date": "12/01 19:09"
-      },
-      {
-        "title": "防衛費巡る攻防が最終局面に…防衛省と財務省「６０兆円」で綱引き、首相意向は「増税回避」 - 読売新聞",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5QeF8yZEJUVGYzTjBGNGxGeTl1VWpZeTlWeXZSUDlWWDVEc1J3ZklyYmtYdHF4RkZyWS1wZ0h4cE95WjhPT1dCcmFwLS1GZVhuNVNnUjZZRUFlczgzZGJOM09XUjVhdw?oc=5",
-        "source": "読売新聞",
-        "date": "12/01 05:00"
-      },
-      {
-        "title": "トランプ大統領がイスラエル次期首相の野党党首と電話会談 ネタニヤフ首相には“痛手”となる可能性 - Yahoo!ニュース",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VTkplcUpmb3NKTDlIRnFMLXdSR3AtTGpnWGpCSzEyQnpDalJ2ZHVCZHFEd2xTOUo3V2dFRXJIX20wY1lsNWY3dmN1T0xybndoV0d2NGpwNjZPanAwUnRNTEZxOXlPdlR4eEtvVE9BYWdVa051R1Q4MHlOTjBzRUU?oc=5",
-        "source": "Yahoo!ニュース",
-        "date": "12/01 19:22"
-      },
-      {
-        "title": "台湾現地で影を潜める「2027年台湾有事説」、むしろ危ういのは2028年、「蒋介石の曾孫」が握る台湾の命運 - JBpress",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA5M2pqN1B2cTJJTDJxalNUeFpsT0h6ZE9WQnFxVGF3eVRnWjFkNVRjZ3A2QzI3SnItWWdqQ0RGMTVtazB0UmJsN0IyakMyeC1lajNESWR5Mm5Vd0RmQURN?oc=5",
-        "source": "JBpress",
-        "date": "12/01 06:00"
-      }
-    ],
     "IT": [
       {
-        "title": "激変する情報処理技術者試験、「IT資格」の真実 - 日経クロステック",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9mR2pKbHk4ek9NZFd1b2NCZ1p5ZUN4R2JDb2RaRVVCVnJWdkEtSlRHZlNKSW9vTWxDODBOX3dLelREV1N5OWFKV0RIUlUybU5kYkkxa2FhLWkwem5JRFlB?oc=5",
-        "source": "日経クロステック",
-        "date": "12/01 20:45"
+        "title": "防衛・インテリジェンス領域専門子会社「Sakana Defense」を設立 - Sakana AI",
+        "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1WNC1VOGJBaVEtbWVSbFppTC1LR0g0QlpkeFlXalRGWV84NlRWeFhoVUhjZjlCLUh5TWpZOWpPQWQ5LUF4RXZYaQ?oc=5",
+        "source": "Sakana AI",
+        "date": "11/30 00:00"
       },
       {
-        "title": "三菱UFJ銀行・三菱UFJインフォメーションテクノロジー・レッドハット・日本IBM、AI駆動型開発による金融システム変革に向けた戦略的パートナーシップを締結 - ThinkIT",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9xQ2xpZlZQU0lOOVdzeVl2VHFEdVBwZnV5TUw5ak1SQjdFenEwbVF6eEZReENCQmVoQzNyRng4U1pYclR0Uld1RXQ1VQ?oc=5",
-        "source": "ThinkIT",
-        "date": "12/01 20:10"
+        "title": "AI・半導体株の下落は、バブル崩壊のサインなのか？ - 第一ライフ資産運用経済研究所",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zZy1XZjloRTB1NTQyQTR4TVpOT2I1LWtSUUxId1JWQ0taX0F6eG5OUzdTdFBNcGlhQUVBd0J4Y1NEeHBmWlVQM1E4eDNUZVJhbDd1Z3F4cEJsVFU?oc=5",
+        "source": "第一ライフ資産運用経済研究所",
+        "date": "11/25 10:37"
       },
       {
-        "title": "Chrome Enterprise が提供する医療テクノロジー保護機能の拡充 - Google Cloud",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSkkxSEo0S2xrUF9ibjJhZFFXWGpBc2NGN2d6UHIwUHgtSFI2Z3VNMGFXTEhYcVh3VkF6ZlN3SU84TTFkMllsYW9uZURUOENPdzQyaEd2bUJLZE9PUnh5dE1FRi1IREFRMUhZdGUzbTNPbXpzY2k2Qzc5SkRXenlrak1MQWZzTFk2TERZMDJkcmJJU21pNzRqakJueHpObG9LTWdNQmVGeVlJWjE5TE9Gb0VSd081SlMtZmRfQ1BTbGgzbl9MdGJB?oc=5",
-        "source": "Google Cloud",
-        "date": "12/01 15:37"
+        "title": "【お知らせ】Defense AI Visionの策定について - 防衛省",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9kaGRWSVd4ems5RTdQRUctMDNWdWdiVkJjc0tGSHFTOGVzOFdfYVZKODVOWDgtaWtUbk13QUhrN2V1OExyWG1NYUVTbHljQmFnZno1VDVTSER5WDhBcl9laA?oc=5",
+        "source": "防衛省",
+        "date": "11/27 13:45"
       },
       {
-        "title": "DIT、北海道・七飯町で小学生向けドローン体験教室を12月25日開催 - ICT教育ニュース",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBjRWY0Q2dUY29aQUQ2SEx0cGs5WXRVdHI2elZmdHo4eEV5eWpCS2lBLWdTamhFR19YZDdHQzFkUHNGUjVmSmtzcnhlaDY?oc=5",
-        "source": "ICT教育ニュース",
-        "date": "12/01 10:20"
+        "title": "10人の専門家に訊く、AIの「本当の悪夢」：The Big Story - WIRED.jp",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObklselJRSjZjcnBxdlRTcFBrVVRjM0Q3LU8zNXVPRUQ1bDBqUFFyZUpsT1VtRm85Z0s3djJrT2pkcDZrY2pJMWl2aUkyeHVVcVNmUDBpcnVDWF9sQUpDTWlyamJQNDlyUVlpOUkwck5VaGNTOElSSFlUNEFUMmVieTdvdEljcnRXNnhjODJHME5qY2JrRWt0UUM1bFZVb2lYTERXZnZFbFBOU0xuMDRyQmVWUEFLeWs?oc=5",
+        "source": "WIRED.jp",
+        "date": "11/25 07:00"
       },
       {
-        "title": "工程・手順・新人教育の説明を動画に！ヨクする株式会社が「動画制作サービス」の提供をスタート - 東北ITトレンド",
-        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9sUVlqUVRLQ0Fvc2ktNzItVGh6dVlkMUVaT2txU2NsS1Z2RE9aQ09YNGtERjdOSF9QUXFWODFWTW5nc0dPOVVRVndVcVYzTlZWZ25RQXZZU2RsUER4cDRZaUZaZnRqcUR3WFgxN05sQ3BhS1hj?oc=5",
-        "source": "東北ITトレンド",
-        "date": "12/01 19:05"
+        "title": "「半導体氷河期」を招く3つの衝撃――トランプ敗北、NVIDIAの経営混乱、メモリ各社の巨額投資 - EE Times Japan",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBITy1DUC1KckxOSDhlWWhadHU5WFYxaDFiOEcxZjg5b0pXNWo5TXgtQ1VnT2J4NmVZTzJVVndtQ1BJd1J4WVAzQkdDYTRuYjF1OGZyX3pNVGtvdmQtQXRUSjFfT20wYUkySFM2NFlxWQ?oc=5",
+        "source": "EE Times Japan",
+        "date": "11/25 11:00"
       },
       {
-        "title": "「会員を識別し終えたクレカ番号、全16桁放置」「レガシーシステム闇仕様」 現場を襲う運用・技術・人の負債 - ITmedia",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5HSHVBY2phUF96cWVlcUhUSjdoQzVNOExsSUsyY0ZkS3poUUtzcXA5ZTRJTzRUWXhOZjJhLVpPLVZ6c2lBQlJlVXpNcElrTGtMSmc1ZGtMOHBVMEdNN2lFNFZmcW1ZanVIZG5HU21vQ1dWdw?oc=5",
-        "source": "ITmedia",
-        "date": "11/28 08:00"
+        "title": "AIが暗号解読のうわさ 懸念広がる - Yahoo!ニュース",
+        "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83amc4VnZPbGMxRkZHajVHd056X25rejcxVTR4Qkt3Q3Z0OXBVbFBDYWRfV0VWWXZLUS1ULVBaUHA5OXJuRmtNcFdLMmRmdWt4?oc=5",
+        "source": "Yahoo!ニュース",
+        "date": "11/30 17:54"
       },
       {
-        "title": "複雑化するIT基盤を束ね、ハイブリッド環境で“選ぶ自由”と“運用のしやすさ”を両立する - IT Leaders",
-        "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DQkVaRV9DWkhwbjZqa0tiNDV4N1lNZFpEczNORVc1X09aMnNRUEwyZTF3RGZVQ0JjVDlXTTVldlFLc2hhakJDUE8wellTNWYya0I0?oc=5",
-        "source": "IT Leaders",
-        "date": "11/30 08:08"
+        "title": "EY新日本、生成AIで開示書類チェックツールを強化 チェック時間を1時間以内に短縮 - EY",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15QjBRVzZHa00wMHNkNjV1ZVZuVzhhRmFzVHV4X21ubnZlcGRTNjR5N1pEd2d3Q090OFZNYVFjRTZpMm5IRE54V3lBTm9BUlVlN0w1bk5Xbm4xS2JzYlZyd282NjdidDhWMk9rbm04RTF5Y2w3bmF0MXk0N1BQb0E?oc=5",
+        "source": "EY",
+        "date": "11/26 15:06"
       },
       {
-        "title": "AIの性能向上を阻むのは計算能力だけではない、imec新CEOが語る半導体技術の課題 - マイナビニュース",
-        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TRzNvRkhFc3M2dE5IcXVzWmhqSjhLX3dhX1E2YU15OFpsWTh2aUc0TlRRMVZSdFk4RDhFRlFwSWdrMUZwLXZYaHV2R0otalZVckJzTDMzRkI1dnUtcWNTZnpMd1I5VGhw?oc=5",
-        "source": "マイナビニュース",
-        "date": "12/01 06:30"
-      },
-      {
-        "title": "人間の行動特性を考慮したセキュリティー対策「HCC」、米NISTが指針策定へ - 日経クロステック",
-        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE01dkpyd2QxRENnRHIxblYyM240NTZULUdjLVR0ZzhtVTRob1p2VEVRN05CT3dZdEk1OU41cl9lSGJVWlE0UV9OWk9fekk5a2o5QWZfb3NibFlsbUhFWUNFRHM5T3NvbEtvTHJKNml3?oc=5",
-        "source": "日経クロステック",
+        "title": "マンガ「イチからわかる半導体」 空前のAIブーム、復権目指す日本 - 日本経済新聞",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5XalhnOUpGemhaVk5Ud09OTGhiVm1ROVFsRWtRQWdQV0UtUldFRE9ubGJiSUJVQXJaS2ZPMmR2V2phZHVacG5wbHZYWTVqT004OGdicXNGa3RXRHFfakpLUGYwY2xZOFR1bjNmYw?oc=5",
+        "source": "日本経済新聞",
         "date": "12/01 05:00"
       },
       {
-        "title": "最新技術によるモダナイゼーション推進とIT運用の次世代モデル : 企業情報 - NEC",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZWtrb2l5bGpWQXp4T1VoaWRLNU11dVdyYTIzdkpaNUlUa01RTUVySUVZTFBMdFFFbkNWdlBmaVBOUnhmOWxHN2t2MldLNzRfOUs3dU1feGpyUjV6Mm8xUGJHSnF6VzNzUG9yZkRKNkdIS3lEalUwbm5hcWJhRDFXVlgwUQ?oc=5",
-        "source": "NEC",
-        "date": "11/13 05:14"
+        "title": "AI半導体株の急落は行き過ぎ？不安が高まる中、手探りの買い場探し（窪田真之） - トウシル",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uSEhMQXF0Tnd6eEZWSXVmeDNwTUd6M2RySUZhRmJXRDFQQ1h0azUzMl9UdUtjUUVIYU5vcnBPQy1YOHVyQ2hUV011cXBuRS13UmtGYVJfVzM5UQ?oc=5",
+        "source": "トウシル",
+        "date": "11/30 08:00"
       },
       {
-        "title": "テクノロジー統括本部のCareer SBU 2030への向き合い方 - PERSOL CAREER",
-        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOT2pGcEhBWUhLbGdCNUZseWdfY3BwRGNUUlNMVDhSdGxQbGlVQkhudVg0STBMSVI4ZThmd3oyTmFpSHRtWDNFU1RVWWg3MFBfb3VSVlpIWTdQQ0E0ODNxZnQ3dUVva3A0NFBqd1BiODQzekw3TjFOUzZPR2FicVFpUFY3blRPUQ?oc=5",
-        "source": "PERSOL CAREER",
-        "date": "10/01 16:00"
+        "title": "【米国株動向】著名テック投資家が買い増すAI半導体株3銘柄とは？「スマートマネー」の動向に注目：エヌビディア［NVDA］、セレブラス・システムズ［CBRS］、インテル［INTC］ - マネクリ",
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9rN05rSzVqdE5DbXFwcWNVcF9LcERVaERkejVPR282dXRJRkdYSkdOR3IxRGZwdUxBZnF2MTEyNVV4aTU0cDAwektwRlFxMU51Z0h2S9IBV0FVX3lxTE1ZakQwM25FalVZQ1QwT1pFcVBnMzN0ZTdLenlKYXRUYzN2RENNdmpjWkUwZl9QTGhZbXJEb1ZYZ19VNmRjLXZZYlg2TUlJdkYxb1cwdmNHdw?oc=5",
+        "source": "マネクリ",
+        "date": "11/26 16:00"
       },
       {
-        "title": "「使いたくなるAI」へ――ニッセイ情報テクノロジーが完全内製で挑むAIプラットフォーム『Owlnia』 - グッドウェイ",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1fYy1PYmVrTThadzhMN0ZOMW0yS0ZqTndnbVh0enJnc0hXaXh1UDFYTGpnZkNNeUN4QmxxQUYyNHhhSm9pNVRKbTNQSVU?oc=5",
-        "source": "グッドウェイ",
-        "date": "09/16 09:02"
+        "title": "生成AI専門企業「Sakana AI」 早ければ来年の上場目指す | NHKニュース | ＡＩ・ネット・ＩＴ、企業・経営 - NHKニュース",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA4XzhsYmNsQkZrYWhzb2FoMUNqN1NzLXFLZnpReVBwcU9NUW5rRF81TFRMQzhjRGhSYWJ5NFlEWmxPWGNEUDNBYl9Cei1PZ0U2SmptMkxKenNUMFZJejI4?oc=5",
+        "source": "NHKニュース",
+        "date": "11/30 06:38"
+      },
+      {
+        "title": "COMMENTARY: コラム：ＡＩバブル崩壊か、米株価は大底見えず 一段安に要警戒 - Reuters",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0zREItTnh3emVnX2pTUHFGUVBmcDBTc1R2eWlXempsdExxZWZBS2dyT1JiejFKMF91ZjdXdnVUUXdKYVEwMl9KYUdfaFJPQnJvMzFvMGl4MkNXWXhWa0ZIUWtMTFpjVG9OdEFNaFgzTGVjaWFwT2g4OEZLRGl1UQ?oc=5",
+        "source": "Reuters",
+        "date": "12/01 12:46"
       }
     ],
     "VR": [
       {
-        "title": "【XR Kaigi 2026】VRChat関連セッション・展示まとめ 企業参入事例やピクシブ×VRChat公式ワールドなど - Mogura VR",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tdF80MTJtVXNLZDd3M3kwVkVjc2tHSXgzR0pZTXJxRmNoRWcwNHZRUDVZc1JmZkJzYkFhTnVGTHVfSWozcU16ajRUaHFsRnFxWnVzaEJOaHFialNZYW1xcEtxMU4tQQ?oc=5",
-        "source": "Mogura VR",
-        "date": "11/17 17:00"
+        "title": "【VRは重い・ごついはもう過去に？】Meta VR Glassesで変わる法人VR活用とQuest 2終了への備え - 株式会社ビーライズ",
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9yN2NiT2gtYTFISERDTEVuOUYxbjJQMGoxcHNLM2dIRkpvMlZkZzR5ZEVfT0t1N3FDN0RnejgydmtkQjZuT0RKYzczVGJaejlvMHFuU1pXTQ?oc=5",
+        "source": "株式会社ビーライズ",
+        "date": "11/27 19:24"
       },
       {
-        "title": "Gugenka、VRChatで開催される「アイマリンプロジェクト＋＋ VR LIVE 2026 vol.2」後夜祭にて技術提供を実施 - PANORA",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE52Y3VCa3FPcml0MWVsblVyRVdQSWFHLWhjWElHamZwLV9zdGRLcTV4aHppeWdxaDIxbFE5Z1Y3ZEVWNUxhaDBlN1pGX3g?oc=5",
+        "title": "Meta Questと「超かぐや姫！」がコラボ 無料オンラインライブ「ツクヨミ感謝祭」の特製スタンディが1/17まで展示中 - PANORA",
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE56VzdvZWxsM0QxYnVMb1BqVXpYbDVxRWlqMEpUbjRBdy1kQXhOR05rRV9XQl8xbkhyZHdVaTRRWlVHOVpha2J1TTI4SXA?oc=5",
         "source": "PANORA",
-        "date": "11/20 17:00"
+        "date": "11/27 19:07"
       },
       {
-        "title": "【XR Kaigi 2026】注目セッション7選、スマートグラス、VRChat、アイドルのVR配信まで - Mogura VR",
-        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE96a01paGFLVGp4ZDhrNWk0UUFJVVVncEVpSFctaVV0c0Y2S3VIeWl6UElhdzZZbHVNMzc3N1dMbnZsSDhaUVVxVWpsa1BTVUpiSlhpZkI1MmwzMnkzZngyWHR3?oc=5",
+        "title": "Meta Quest 3が120Hzを超える表示リフレッシュレートに対応、ネクシアエンターテインメント 4DGS技術を活用した映像生成サービス「NEXIA VIDEO」を開始 ほか - ThinkIT",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9xYlpvTWZPcGVRMjV1aVl1TnhMXzJpSDA4VW9uWmh6WUxBcU1oaUpNalM2STZjUk9objBmQ0hremZNdW1seXc2eWxzdw?oc=5",
+        "source": "ThinkIT",
+        "date": "11/28 16:01"
+      },
+      {
+        "title": "メタ、VRヘッドセット向けに3D映画のレンタル・販売を開始 | ニュース | IT×エンタメの最前線を届ける - MEDIAMIXI",
+        "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9mOS1TODlGdzFqbmQxVU9mZzBKY3NWVXJWYVVWTnM3bVpJc1I1QWtWN2t1bUwzZC1iU3B3ZjdaZm1ocHFLQTBr?oc=5",
+        "source": "MEDIAMIXI",
+        "date": "11/26 20:33"
+      },
+      {
+        "title": "Questのフレンドと遊びたい！ ワールドに入れない・アバターが見えないときの確認方法 - メタカル最前線",
+        "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PeUNKNVlsekJ4Q3V0R1hKdEJhaWRlRUdnM0cxcEU5Sy1BOXdPYWpsempvN2FlQUltQV9RZUh0c0xnYkpzR2xrX1RhTl94Zw?oc=5",
+        "source": "メタカル最前線",
+        "date": "11/29 14:00"
+      },
+      {
+        "title": "ASMR音声収録アプリ、VRユーザー向け「OVR-DummyHeadMic」と、VTuber向け「VOrbit ASMR」2種発表 - Mogura VR",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FNE9EQlBkQWZuSlhVdjV4TlRXalF1MzlXTlJJZERnX0x0ZW9YMUNITG1DVFRLeVZZY0N1bzBQLUJqRzVIc0VsMUdGUlY1ZDZBaFFqNGg2NkJKVkJTRlZCV2tSZzNSRHdXRWZ0aUEtcWI4dVU3?oc=5",
         "source": "Mogura VR",
-        "date": "11/09 17:00"
+        "date": "11/28 13:25"
       },
       {
-        "title": "株式会社V、第6回 XR・メタバース総合展へ巨大ブースを出展。次世代市場への導入を徹底解説！！ - PR TIMES",
-        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pUGdkLTAwclZRdkhkeDZqM0tUNEtMc2JuYXg1UklhajZhNGpEa3FvTDQ2SHF2TE03N2xOakNyU1lhaHhkSmo4ZmplOTFVWUI1VHFpaGdiN05GaFN0QXU3UzYzWEpwUGNzNHc?oc=5",
+        "title": "Pimax、日本のVRユーザーからの相談・実機レビューをもとに「ブラックフライデー・アップグレード相談レポート」を公開！ - オリコンニュース",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNUk96MWFBVWk0NUFiQWVkTnhlWk5tWjRTVEtYQTJhZUhqeHRjRFY4SElhbEtJRzRuN3piMjBzMVo5aE95VmVtZGRzb1V3WWFwbkhFNWdzaTIzdw?oc=5",
+        "source": "オリコンニュース",
+        "date": "11/29 13:46"
+      },
+      {
+        "title": "フォートナイトVR：Meta Questヘッドセットでプレイする方法と手順の解説ガイド - games.gg",
+        "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQbzBKeGtzY2ZOT25aNjRTVEgtbGo4V3VXZlY5ZFJhMTJDQmxORjZoU1ZFdldRQ0lZWC1oN1JEeFNDV1FobHk2aVVOaGZEc05pSWgwQ1kwVlphbWpNQXQ4MzVYV0d0MjBqTC1vQ1BrTjFRRXFleTdhTS0xbHJkU2NEUEpqTm81ZUh4Mk80emlNV2pQSk9jNHU4VHo1alkxeG9IQW5HdnpHeHd6UU1ld3JNMEdPOGdKWm9rQTRBOUtvWnBZbzZTcDc3dGNadkNwR3NkY2pfMTRtWmVGenkyWjhpXzNQazMydmtXZkhqc2VvNDliNFhhZmNlR2R0TmRoRzVHODdqbzF4VmVXY0R3RzcybjVR?oc=5",
+        "source": "games.gg",
+        "date": "11/27 03:43"
+      },
+      {
+        "title": "エヌデーデーが、インフラ点検向けドローンシミュレータリリース--実在構造物をVR空間上で再現しドローンで操縦練習 - au Webポータル",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WcWpXSHdmVk0wcURUV0czdFB3Y2pVcTJXUFd0S2RzZ2dXUTYybXMxbXB4Y09Ca0RUX0JKQ2RENGktcEVpOFM3aEVkdkJubXhXMEZxb3hvRmVDZGJncWc2NnhsZmJ0U3plenkzRDV3?oc=5",
+        "source": "au Webポータル",
+        "date": "12/01 14:19"
+      },
+      {
+        "title": "次世代XRを、いち早く体験。GoogleのAndroid XR開発プログラム採択企業が「XREAL AURA」と「Meta Quest 3」の法人向け無料体験会を開催 - PR TIMES",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5UQm5ZU0k4TnFwajJjb0RIZzdDdzJoNkRJc19Kamw1emJ1ZTNZUkhiTHlCQzQ4WUsyMHZTbktQQzR3M0p6OHF2b19OeGhuRnRxMVZJZktJVFJ0bWRxS1hPcWZMU0RURHlSU1E?oc=5",
         "source": "PR TIMES",
-        "date": "06/12 16:00"
+        "date": "12/01 08:00"
       },
       {
-        "title": "HaritoraXシリーズがMeta Quest3シリーズ単体でVRChatのフルボディトラッキングに対応 - PANORA",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBqa2R6TmROMGxGOVRQSTltOHQwc3FkUVdxLXNQSmx2TVZOLWJzMGdobjl6Sm1FeHZCMlhJX0xTZTlzT1dETHBHVjhxMXI?oc=5",
-        "source": "PANORA",
-        "date": "09/01 16:00"
-      },
-      {
-        "title": "VRChatで4日間5万4000人が入場したワールド作りの舞台裏とは？ 企業・自治体のための企画ノウハウ【XR Kaigi Hub 福岡 2026 講演レポート】 - Mogura VR",
-        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jb0l6MWFBUUo3bjM2c1dlZlExN2VSWDQwTE1UbmpyNEw1Wk1Gb2laaXE2dDBST0V4ZDNCWVVKNWJhQlVkclVWemFGM1ExbEJQNEg5VVRRZzFaeWJyUE5qUllWRVZ3Vl9KXzhYSm9iYw?oc=5",
+        "title": "【週間振り返り】テスラの自動運転ソフトが進化、仮想カメラ視点で周囲をリアルタイム生成する新機能が実装 - Mogura VR",
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1Bd2pqenhTdVRsMXRiMlpGU1RPTnZ6ck05c0VNUDNKcC1JdTBRZ0h4S3BOUEdfRzl5UUJqcU9ZQXdLWjVjOUh4LUc2NWRsRzJlbTNSSUstSFAySGxkMjA0N3dn?oc=5",
         "source": "Mogura VR",
-        "date": "09/04 16:00"
+        "date": "11/30 08:35"
       },
       {
-        "title": "VRChatで手指を滑らかに動かせる「EOZ VRグローブ」、12月7日予約販売開始 | 株式会社IntoFreeのプレスリリース - PR TIMES",
-        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0dXNCY2ltcDlsdTNiTzZWeFo4MmdxRi1DNGtwcDZMYlNvbXEzb0llUGZyTjlyOGN2Vm1Xb19WNDVxYk9xNE51Y0pzWjFjd1dmQUhQTEhZUTFidmJrT0hLOG1ieWc3ZThicHc?oc=5",
-        "source": "PR TIMES",
-        "date": "10/28 16:00"
-      },
-      {
-        "title": "メタバース空間やXR技術のエキスパートに聞く！ VRChatの歩き方 FAQ - CGWORLD.jp",
-        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5jQzR5d3FQUlBaeFMyN0NQWjFpT0syeHFyTHAzUjBOX0hUSHc1TTJWY2tHNnZLSVBpRHpTRWN6SVJBQUtmMVFfNUtBMFJ3aTBRTkF5a1VR?oc=5",
-        "source": "CGWORLD.jp",
-        "date": "09/24 16:00"
-      },
-      {
-        "title": "VRChatにて富士急ハイランドをテーマにしたVR空間が公開 バーチャルマーケット2026 Summerで公開されたアトラクションが無料でいつでも体験可能 - PANORA",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ONm91c2t3UXpCbEhvaWZndC04ckg3YnZRdTBSV1VEUW1vMWFHNHFmd2QxY2M1a2U3MlF4ellFMFV2UHIwekJ5UUlQVWM?oc=5",
-        "source": "PANORA",
-        "date": "07/28 16:00"
-      },
-      {
-        "title": "【XR Kaigi 2026】VRChatや触覚デバイス、裸眼立体ディスプレイまで、バーチャルエンタメ領域の注目展示ピックアップ - Mogura VR",
-        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9kOWh5RVNkbWItelM0ZU9GRV9UMzc4T25YdlBIMDNRcG12S0dsa3I4TGlqQ3RUTllvLTRUMjlqUXJfaVZiV05vMklIU0VwOENQTGJUNHBZQlhZRmNyREIzUlF2OHB2QUlKV0d6anJEbXVfSXRQdDVsa1R3bw?oc=5",
-        "source": "Mogura VR",
-        "date": "11/11 17:00"
-      },
-      {
-        "title": "VRChat、「BitSummit PUNCH」に初出展 XRゲーム専用ブース「XR横丁」Produced by G-SMASHにて体験コーナーを展開 - PR TIMES",
-        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1Mbk1pMEl2cm41dnRTcHk5c3RZcm10WVpKZ2FZdUk2VGw0ZE0zOThOWDlWalZjN2RQeTV5WlFqS1VBY3FQeTd5Q3FlMTNUUUhjODM2dlctckNRejNqR1lIajZwb3BCdE1QaUE?oc=5",
-        "source": "PR TIMES",
-        "date": "05/21 16:00"
-      },
-      {
-        "title": "シャープのVRグラス「Xrostella VR1」の支援者募集が、クラウドファンディングサービス「GREEN FUNDING」にて開始 VRChat上には仮想ショールームがオープン - panora.tokyo",
-        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ZUzBqbThRNjNvTmNVWHBjVVFDMDVtOXFJVzBNTjgxaTJZZ0h6WW1uMzZCVmRvSUFxWUZvSXlzRXUyVnc0X3M5dE1IZi0?oc=5",
-        "source": "panora.tokyo",
-        "date": "03/27 16:00"
-      }
-    ],
-    "ゲーム": [
-      {
-        "title": "「レイトン」新作発表！ シリーズ初日本が舞台のゲーム「レイトン教授と月詠の輝夜姫」 - GAME Watch",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5yYjcxTVpKU1BROUU1UmFBbjZPR1ZJY1k3alhZU0MyRUhEeWtYMTg0OFBocU52eWRtQW14NGlpdUxZaktkdTJySFcxQTAwS2hCSE4xWlZTeFNYajcwUGQzMlFpLUI2dw?oc=5",
-        "source": "GAME Watch",
-        "date": "12/01 19:08"
-      },
-      {
-        "title": "itch.io，新作ゲームや体験版を対象としたフェスを企画中。公式Xでユーザーやデベロッパからの要望を募集 - 4Gamer.net",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1jUGc5Ukp5ZE13N3l4UEprU1JQcGZTd2VHWVludVBjQndTN1AyZE5GaFE4ZW5DZGZqdHZMd052bGdTNVFnY2VERG5tNVRobjJfOHBFSHlLZHpaaTZaMUZoS2lxVQ?oc=5",
-        "source": "4Gamer.net",
-        "date": "12/01 11:55"
-      },
-      {
-        "title": "フリュー完全新作ゲームタイトルのティザー映像が公開。白銀の髪の少女と儚く美しいピアノの旋律が示すものは - ファミ通",
-        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9qVlNHa1B3N283ZmgxMzNVSTJyNWViTERNTlBHNzVOM3M2a01VT2dtUEpUMDJOalRLR2FpYUVKc0dRTlpNbGd5VzNMeDYwbndsOVZKbF9COA?oc=5",
-        "source": "ファミ通",
-        "date": "11/30 20:00"
-      },
-      {
-        "title": "『閃乱カグラ』シリーズの新作アプリゲーム『シノビNEXUS - ニコニコニュース",
-        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBPOEc2QmdVNi1xQ0xtS3RvYmpzVmFOU3NYaWtBck93MFdIeHU1dDZWOU9tSmdCX0hnY1NNMFZiSmo0WHBKRlF4WkpfWUNYUEx0cTN4YUo0MzhnMnVvRkxxaGlLN1JNVEhmNVpBa2N1RG1PMmIycm93YnVjaw?oc=5",
-        "source": "ニコニコニュース",
-        "date": "12/01 13:39"
-      },
-      {
-        "title": "『三國志 戦棋版』12/1より配信開始！『FFT』コラボがリリース初日から開催！序盤の進め方とおすすめ編制も紹介 - GameWith",
-        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VdWxrUUFmU1Z2ZnZ2TTgtRjlxWmNCVEdZUzdvYWQyNVZBdWhGVzI5VHpoWUlFal9wZzRmank2cXBsc2h3Ti1GenA4aWVmX2plU1VTQU5TWElub1U?oc=5",
-        "source": "GameWith",
-        "date": "12/01 11:17"
-      },
-      {
-        "title": "【読者の声】2026年12月発売の新作ゲームは何を買う？―注目タイトルまとめ！ - Game*Spark",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0zbmZOUjlyeS1yNHE1UjhpZkZXY3pnaFdWMlE5S3lQM1hpQUxIbFBncmxkdjA3cUtVdXVhWFRRTF90VlQxUEpGdGlkMUtaVFhaZXF2Z1FXNVVZTGpWS1kwTEZqQV9KUQ?oc=5",
-        "source": "Game*Spark",
-        "date": "11/29 22:00"
-      },
-      {
-        "title": "HoYoverse初のスローライフゲーム「プチプラネット」，事前ダウンロードを開始。正式リリースは12月4日 - 4Gamer.net",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9BbmRsdVJReTQzbmw4U0lrSFEyczRSWlg5QnZETVNPa0gtQk84RC0tSGlQemJ3MnVhclZLSjFDcktyekR6QTZ3ZlRFSzcwMHpiU0FiLUtWZEVGQjE5OEszdlIyUQ?oc=5",
-        "source": "4Gamer.net",
-        "date": "12/01 12:40"
-      },
-      {
-        "title": "『閃乱カグラ』シリーズ新作アプリゲーム『シノビNEXUS - ニコニコニュース",
-        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5ESUtTclRZOFpiaG5HeVFpUlRHTmFFN1U4RWpXN2owb19ZNjE3Nzl3Zkd2d1JKNlpGUzhUOVVwTGRqMFlpazM0MkR5NTVvZ3A1cUsyaXhuWElhRngzN1NHZjg0SFJVOGt2MHA3ZnlUX0ViVWs?oc=5",
-        "source": "ニコニコニュース",
-        "date": "12/01 17:24"
-      },
-      {
-        "title": "【ドラクエRPG】『ドラゴンクエストRPG 魔界樹と導かれし島』発表。『ドラクエ』新作スマホ向けコマンドRPG - ファミ通",
-        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5JTjhUYUlySF9HeVZCOU1QZW9xYjhGc2pxTFB5M3BzcDFTX3RPSm5NMmY0SU4zZ29ON1JMVGd6YjkteEJjRFBfQzZvMFVWNUh1RmQ4RDNzdw?oc=5",
-        "source": "ファミ通",
-        "date": "11/09 17:00"
-      },
-      {
-        "title": "コロプラ新作『ウィズジェネレーション』が配信開始 事前登録10万人突破の報酬を配布（ENCOUNT） - Yahoo!ニュース",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sQWc5OG96eVpwT0NEbHBnSlpJU1owUkdtMEhpY2w0bC1nYWgzQ29hd21JNEpDZXYzXzFINUVRb2dyTFFSRDBmV05ub2NZdmtFUUhMS3I3UGhwNVN1V2ltYUVDTjZVTDNac0N2ZGIydERuVkJ6eVk0dWw3aUNIQWs?oc=5",
-        "source": "Yahoo!ニュース",
-        "date": "12/01 20:07"
-      },
-      {
-        "title": "グッドスマイルカンパニー、nyalra氏が手掛ける新作ゲーム「Holy_Denpa_Girl.cult」を発表 - GAME Watch",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9MdFFaUV8ycnN2dnhtalM3cnJwTkUwRkJKTi11WnRpUjlvN1paX0pwaWNNNUZyeF9VOWtraV9Ka0pNaG10YXJsb2JxWWxoX0ZSSVB2Yl9wZm5EbHNnQWdya3NZX1FQUQ?oc=5",
-        "source": "GAME Watch",
-        "date": "12/01 22:00"
-      },
-      {
-        "title": "新作ゲーム『クイズアクションRPG ウィズジェネレーション』本日12月1日サービス開始！ - Appliv Games",
-        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9vMTJlTlBtbmJpeUN6VEZWb1Zmb1VDWkV6Y0dRdGlwbTNpRW9MMEUyMS1RUTJ1eS1FaDNBVHJMNWZ2Z2gtNTJqUTJPMDN2cm5CSEE?oc=5",
-        "source": "Appliv Games",
-        "date": "12/01 18:38"
+        "title": "新機能をひと足先に体験したい！ VRChatのオープンベータへの参加方法と通常版への戻し方 - メタカル最前線",
+        "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTmRnTzZTekhnT0E1THJLRi1MSXh0QjBPdHVQWDJPV2dmS1hxZkdTamJBd0FsOWtQTzNPMHJodi1jeUVMMGtTSEc1T0JHdw?oc=5",
+        "source": "メタカル最前線",
+        "date": "12/01 17:20"
       }
     ]
   }
