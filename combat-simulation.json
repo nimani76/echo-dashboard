@@ -1,0 +1,296 @@
+{
+  "n": 500,
+  "results": [
+    {
+      "level": 1,
+      "name": "森林",
+      "normal": {
+        "win": 100,
+        "seconds": 17,
+        "dead": 0.01
+      },
+      "boss": {
+        "win": 71.2,
+        "seconds": 41,
+        "dead": 1.744
+      }
+    },
+    {
+      "level": 5,
+      "name": "鉱山",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.012
+      },
+      "boss": {
+        "win": 73.2,
+        "seconds": 37,
+        "dead": 1.722
+      }
+    },
+    {
+      "level": 9,
+      "name": "雪山",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.04
+      },
+      "boss": {
+        "win": 45.6,
+        "seconds": 38,
+        "dead": 2.676
+      }
+    },
+    {
+      "level": 13,
+      "name": "古代遺跡",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.026
+      },
+      "boss": {
+        "win": 74,
+        "seconds": 35,
+        "dead": 1.682
+      }
+    },
+    {
+      "level": 17,
+      "name": "花咲く草原",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.022
+      },
+      "boss": {
+        "win": 46,
+        "seconds": 37,
+        "dead": 2.606
+      }
+    },
+    {
+      "level": 21,
+      "name": "霧の湿原",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.022
+      },
+      "boss": {
+        "win": 50.4,
+        "seconds": 36,
+        "dead": 2.496
+      }
+    },
+    {
+      "level": 25,
+      "name": "水晶洞窟",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.014
+      },
+      "boss": {
+        "win": 51,
+        "seconds": 36,
+        "dead": 2.356
+      }
+    },
+    {
+      "level": 29,
+      "name": "忘れられた廃村",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.016
+      },
+      "boss": {
+        "win": 76.2,
+        "seconds": 32,
+        "dead": 1.54
+      }
+    },
+    {
+      "level": 33,
+      "name": "紅葉の森",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.028
+      },
+      "boss": {
+        "win": 50.8,
+        "seconds": 36,
+        "dead": 2.494
+      }
+    },
+    {
+      "level": 37,
+      "name": "灼熱砂漠",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.014
+      },
+      "boss": {
+        "win": 75.4,
+        "seconds": 32,
+        "dead": 1.65
+      }
+    },
+    {
+      "level": 41,
+      "name": "海岸・珊瑚礁",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.01
+      },
+      "boss": {
+        "win": 54.6,
+        "seconds": 35,
+        "dead": 2.284
+      }
+    },
+    {
+      "level": 45,
+      "name": "溶岩火山",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.012
+      },
+      "boss": {
+        "win": 81,
+        "seconds": 32,
+        "dead": 1.45
+      }
+    },
+    {
+      "level": 49,
+      "name": "永久凍土",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.02
+      },
+      "boss": {
+        "win": 50.2,
+        "seconds": 35,
+        "dead": 2.446
+      }
+    },
+    {
+      "level": 53,
+      "name": "巨大地下迷宮",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.02
+      },
+      "boss": {
+        "win": 76.6,
+        "seconds": 33,
+        "dead": 1.572
+      }
+    },
+    {
+      "level": 57,
+      "name": "世界樹の森",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.02
+      },
+      "boss": {
+        "win": 49,
+        "seconds": 35,
+        "dead": 2.494
+      }
+    },
+    {
+      "level": 61,
+      "name": "海底神殿",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.014
+      },
+      "boss": {
+        "win": 48.6,
+        "seconds": 35,
+        "dead": 2.456
+      }
+    },
+    {
+      "level": 65,
+      "name": "天空諸島",
+      "normal": {
+        "win": 100,
+        "seconds": 15,
+        "dead": 0.014
+      },
+      "boss": {
+        "win": 49.8,
+        "seconds": 35,
+        "dead": 2.482
+      }
+    },
+    {
+      "level": 75,
+      "name": "竜の聖域",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.016
+      },
+      "boss": {
+        "win": 73.8,
+        "seconds": 32,
+        "dead": 1.658
+      }
+    },
+    {
+      "level": 85,
+      "name": "星の回廊",
+      "normal": {
+        "win": 100,
+        "seconds": 14,
+        "dead": 0.02
+      },
+      "boss": {
+        "win": 52.2,
+        "seconds": 34,
+        "dead": 2.366
+      }
+    },
+    {
+      "level": 95,
+      "name": "世界の果て",
+      "normal": {
+        "win": 100,
+        "seconds": 13,
+        "dead": 0.008
+      },
+      "boss": {
+        "win": 73.8,
+        "seconds": 31,
+        "dead": 1.648
+      }
+    }
+  ],
+  "progression": {
+    "runs": 30,
+    "reached": 30,
+    "meanDays": 2.566506050553385,
+    "minDays": 2.4856899174517864,
+    "maxDays": 2.6335794819686758,
+    "meanTrips": 730.6,
+    "wins": 21506,
+    "trips": 21918,
+    "maxStreak": 3
+  }
+}
