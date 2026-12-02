@@ -6,6 +6,8 @@ on:
     paths:
       - index.html
       - adventure_fields.js
+      - combat.js
+      - combat-simulation.json
       - 'creatures/**'
       - .github/workflows/news.yml
 permissions:
@@ -23,7 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html adventure_fields.js public/
+          cp index.html adventure_fields.js combat.js public/
+          node --check combat.js
           node --check adventure_fields.js
           cp -r backgrounds public/
           cp -r creatures public/
