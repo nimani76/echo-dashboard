@@ -22,6 +22,25 @@ jobs:
       - run: |
           mkdir -p public
           cp index.html public/
+          mkdir -p public/assets
+          python3 - <<'PY'
+          import urllib.request, zipfile, io, pathlib
+          packs = {
+              'town': 'https://kenney.nl/media/pages/assets/tiny-town/a415fbeb49-1735736916/kenney_tiny-town.zip',
+              'dungeon': 'https://kenney.nl/media/pages/assets/tiny-dungeon/f8422efb44-1674742415/kenney_tiny-dungeon.zip',
+          }
+          for name, url in packs.items():
+              request = urllib.request.Request(url, headers={'User-Agent':'EchoDashboard/1.0'})
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  archive = zipfile.ZipFile(io.BytesIO(response.read()))
+              files = [p for p in archive.namelist() if p.lower().endswith('/tilemap.png')]
+              if not files:
+                  files = [p for p in archive.namelist() if p.lower().endswith('.png') and 'tilemap' in p.lower() and 'packed' not in p.lower()]
+              if not files:
+                  raise RuntimeError('No spaced tilemap found for '+name)
+              pathlib.Path('public/assets/'+name+'.png').write_bytes(archive.read(files[0]))
+          pathlib.Path('public/assets/CREDITS.txt').write_text('Tiny Town and Tiny Dungeon by Kenney (https://kenney.nl), CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
