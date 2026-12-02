@@ -7,6 +7,8 @@ on:
       - index.html
       - adventure_fields.js
       - combat.js
+      - hero_art.js
+      - hero-preview.html
       - combat-simulation.json
       - 'creatures/**'
       - .github/workflows/news.yml
@@ -25,7 +27,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html adventure_fields.js combat.js public/
+          cp index.html adventure_fields.js combat.js hero_art.js hero-preview.html public/
+          node --check hero_art.js
+          node -e "const a=require('./hero_art.js');const seen=new Set();for(let j=0;j<4;j++)for(let t=0;t<6;t++){const p=a.pixels(j,t);if(p.length!==32||p.some(r=>r.length!==32)||new Set(p.flat().filter(Boolean)).size>16)throw Error('Invalid sprite');seen.add(JSON.stringify(p))}if(seen.size!==24)throw Error('Duplicate design');console.log('24 unique sprites validated')"
           node --check combat.js
           node --check adventure_fields.js
           cp -r backgrounds public/
