@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - 'creatures/**'
       - .github/workflows/news.yml
 permissions:
   contents: read
@@ -23,6 +24,11 @@ jobs:
           mkdir -p public
           cp index.html public/
           cp -r backgrounds public/
+          cp -r creatures public/
+          node --check creatures/catalog.js
+          node --check creatures/engine.js
+          python3 -c "import re,pathlib; s=pathlib.Path('index.html').read_text(); pathlib.Path('/tmp/echo-inline.js').write_text(re.findall(r'<script>(.*?)</script>',s,re.S)[0])"
+          node --check /tmp/echo-inline.js
           mkdir -p public/assets
           python3 - <<'PY'
           import urllib.request, zipfile, io, pathlib, time
