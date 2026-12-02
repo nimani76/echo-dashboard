@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - adventure_fields.js
       - 'creatures/**'
       - .github/workflows/news.yml
 permissions:
@@ -22,7 +23,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html public/
+          cp index.html adventure_fields.js public/
+          node --check adventure_fields.js
           cp -r backgrounds public/
           cp -r creatures public/
           node --check creatures/catalog.js
