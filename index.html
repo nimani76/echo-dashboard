@@ -330,7 +330,7 @@ function economy(){let today=day();if(today<=eco.last)return;let start=Math.max(
 economy();
 const CE=window.CreatureEngine;CE.migrate(eco);store(economyKey,eco);
 const jobs=['農家','商人','鍛冶職人','木工職人'];
-function festival(){let d=new Date(Date.now()+32400000),m=d.getUTCMonth()+1,n=d.getUTCDate();if(m===12&&n>=20&&n<=26)return '星灯祭';if(m===1&&n<=3)return '新年祭';if(m===4&&n<=7)return '花祭り';if(m===8&&n>=10&&n<=16)return '夏灯祭';if(m===10&&n>=20&&n<=27)return '収穫祭';return ''}
+function festival(now=Date.now()){let d=new Date(now+32400000),m=d.getUTCMonth()+1,n=d.getUTCDate();if(m===12&&n>=20&&n<=26)return '星灯祭';if(m===1&&n<=3)return '新年祭';if(m===4&&n<=7)return '花祭り';if(m===8&&n>=10&&n<=16)return '夏灯祭';if(m===10&&n>=20&&n<=27)return '収穫祭';return ''}
 let tick=0,evt='',kind='',until=0,next=Date.now()+35000,encounters=[],lastMode='',afterRainUntil=0,bookDirty=true,foundCount=CE.found(eco);
 function encounterContext(env,now){let d=new Date(now+32400000),minute=d.getUTCHours()*60+d.getUTCMinutes(),time=env.dawn>.2?'dawn':env.dusk>.2?'dusk':env.light<.45?'night':'day';if(env.mode!==lastMode){if(['rain','thunder'].includes(lastMode)&&['clear','cloud'].includes(env.mode))afterRainUntil=now+3600000;lastMode=env.mode}let moonAge=((now-Date.UTC(2000,0,6,18,14))/86400000%29.530588+29.530588)%29.530588;return {days:days(),season:CE.seasonAt(d.getUTCMonth()+1),time,weather:env.mode,afterrain:now<afterRainUntil,hour:d.getUTCHours(),minute,moon:Math.abs(moonAge-14.765)<1.5,hero:Math.min(...heroes.map(a=>a.level)),found:foundCount,now}}
 function startEncounter(ctx,now){encounters=[];kind='';let n=Math.random()<.15?3:Math.random()<.4?2:1;for(let i=0;i<n;i++){let e=CE.pick(ctx,eco,encounters.map(v=>v.e.id));if(e)encounters.push({e,offset:i*13,recorded:false})}if(encounters.length){evt=encounters.map(v=>v.e.name).join('・')+'が現れました。';until=now+28000}else{kind='market';evt='広場に市が開かれました。';until=now+28000}}
@@ -350,14 +350,15 @@ if(v.role===1){R(3,8,3,6,hair);R(3,10,3,3,'#b59561');R(6,9,1,4,'#e5c58f')}
 if(v.role===2){R(6,10,4,4,'#a58b75');R(6,10,1,3,'#d0b69a');R(13,11,1,5,hair);R(12,10,3,2,'#9a9d9e')}
 if(v.role===3){R(4,8,3,4,'#cfb78c');R(12,10,3,3,'#a38053');R(12,10,1,2,'#d0b17f')}
 civilianCache.set(key,cv);return cv}
-function person(v,i){if(v.inside!==null)return;let x=Math.round(v.x),y=Math.round(v.y),frame=v.path.length?Math.floor(tick/3)%4:0;r(x-4,y,9,2,'#243d4260');g.save();g.imageSmoothingEnabled=false;g.translate(x,y);g.scale(v.dir<0?-1:1,1);g.drawImage(civilianSprite(v,frame),-8,-20,16,20);g.restore()}
+function person(v,i){if(v.inside!==null)return;let standing=v.starVisual&&v.activity.startsWith('star')&&!v.path.length;let x=Math.round(v.x+(standing?(v.id%3-1)*3:0)),y=Math.round(v.y+(standing?(Math.floor(v.id/3)%3-1)*2:0)),frame=v.path.length?Math.floor(tick/3)%4:0;r(x-4,y,9,2,'#243d4260');g.save();g.imageSmoothingEnabled=false;g.translate(x,y);g.scale(v.dir<0?-1:1,1);g.drawImage(civilianSprite(v,frame),-8,-20,16,20);if(v.starVisual)festivalResident(v);g.restore()}
 // Buildings use door graph nodes. Farm (plot 4) is an outdoor workplace.
 function isIndoorPlot(i,count){return Number.isInteger(i)&&i>=0&&i<count&&i!==4}
 function arriveVillager(v,count){if(isIndoorPlot(v.enterOnArrival,count)&&v.node===door(v.enterOnArrival)){v.inside=v.enterOnArrival;v.enterOnArrival=null}else{v.inside=null;v.enterOnArrival=null}}
-function update(v,i,dt,hr){let count=eco.buildings,home=v.home,workPlot=v.role===0&&count>4?4:v.role===1&&count>5?5:v.role===2&&count>6?6:v.role===3&&count>7?7:null,work=workPlot===null?plaza:door(workPlot),period=hr<6||hr>=22?'night':hr<10?'morning':hr<17?'day':'evening';
-if(!v.path.length){if(v.period!==period){v.period=period;v.wait=0}v.wait-=dt;if(v.wait>0)return;let goal,inside=null,activity;
-if(period==='night'){goal=door(home);inside=home;activity='home'}else if(period==='morning'||period==='day'&&Math.random()<.65){goal=work;inside=isIndoorPlot(workPlot,count)?workPlot:null;activity='work'}else if(period==='evening'&&Math.random()<.7){goal=door(home);inside=home;activity='home'}else{let leisure=[plaza,9,47,12,21,24,28];goal=leisure[Math.floor(Math.random()*leisure.length)];activity='leisure'}
-v.activity=activity;v.goal=goal;v.wait=period==='night'?20:inside!==null?12+Math.random()*20:activity==='work'?8+Math.random()*13:4+Math.random()*8;
+function update(v,i,dt,hr,starlight=false,star=false){v.starVisual=starlight;let count=eco.buildings,home=v.home,workPlot=v.role===0&&count>4?4:v.role===1&&count>5?5:v.role===2&&count>6?6:v.role===3&&count>7?7:null,work=workPlot===null?plaza:door(workPlot),period=hr<6||hr>=22?'night':hr<10?'morning':hr<17?'day':'evening';
+if(!v.path.length){if(v.period!==period||v.starFestival!==starlight){v.period=period;v.starFestival=starlight;v.wait=0}v.wait-=dt;if(v.wait>0)return;let goal,inside=null,activity;
+let visit=starlight?festivalVisit(v,hr,star):null;
+if(visit){goal=visit.goal;activity=visit.action}else if(period==='night'){goal=door(home);inside=home;activity='home'}else if(period==='morning'||period==='day'&&Math.random()<.65){goal=work;inside=isIndoorPlot(workPlot,count)?workPlot:null;activity='work'}else if(period==='evening'&&Math.random()<.7){goal=door(home);inside=home;activity='home'}else{let leisure=[plaza,9,47,12,21,24,28];goal=leisure[Math.floor(Math.random()*leisure.length)];activity='leisure'}
+v.activity=activity;v.goal=goal;v.wait=visit?8+i%5*2:period==='night'?20:inside!==null?12+Math.random()*20:activity==='work'?8+Math.random()*13:4+Math.random()*8;
 v.enterOnArrival=inside;if(goal===v.node){arriveVillager(v,count);return}let path=route(v.node,goal);if(!path.length){v.enterOnArrival=null;return}v.inside=null;v.path=path;return}
 let n=v.path[0],a=roads[n],dx=a[0]-v.x,dy=a[1]-v.y,d=Math.hypot(dx,dy),s=dt*(10+i%3*2);if(d<=s){v.x=a[0];v.y=a[1];v.node=n;v.path.shift();if(!v.path.length)arriveVillager(v,count)}else{v.x+=dx/d*s;v.y+=dy/d*s;if(Math.abs(dx)>.1)v.dir=Math.sign(dx)}}
 function drawOutdoorVillager(v,count,env){if(v.inside!==null)return;g.save();
@@ -428,6 +429,103 @@ function lamps(night){
 }
 function marketStalls(night){for(let [x,y] of [[139,119],[181,132]]){r(x-4,y-3,8,6,'#895f48');r(x-5,y-5,10,3,'#ead2a0');r(x-4,y-5,2,3,'#ad6453');r(x+1,y-5,2,3,'#ad6453');if(night)r(x-2,y,3,2,'#ffe0a2')}}
 
+// 星灯祭: decoration cache is transient; no economy or save fields.
+const starFestivalPlans={
+ normal:{tree:[146,126],stalls:[[181,132],[136,107],[185,101],[122,141]],strings:[[112,75,145,76],[173,76,204,75],[121,155,151,155],[169,155,200,155]],lanterns:[[130,119],[181,145],[142,81],[184,153]],goals:[10,9,17,16]},
+ crystal:{tree:[160,123],stalls:[[135,105],[185,120],[125,144],[198,144]],strings:[[111,70,150,70],[172,70,211,70],[116,153,151,153],[170,153,205,153]],lanterns:[[137,97],[184,97],[132,133],[188,133]],goals:[10,54,51,53]}
+};
+let starFestivalCache=null,starFestivalStamp='',starFestivalBulbs=[];
+function festivalStar(x,y,color){
+ r(x,y-3,1,7,color);r(x-3,y,7,1,color);r(x-1,y-1,3,3,'#fff4cf');r(x-2,y-2,1,1,color);r(x+2,y+2,1,1,color)
+}
+function festivalTree(x,y,era,night,bulbs){
+ const h=31+Math.floor(era/2)*5,wide=9+Math.floor(era/2);
+ r(x-wide-2,y-1,wide*2+5,3,'#182c365c');
+ r(x-2,y-8,5,9,'#70513b');r(x-1,y-7,2,7,'#a17b55');
+ if(era>=3){r(x-7,y-2,15,4,'#4f5962');r(x-6,y-3,13,2,'#b8a47a')}
+ for(let j=0;j<5;j++){
+  let base=y-5-j*Math.floor(h/6),top=base-Math.floor(h/2.5),w=Math.max(3,wide-j*2);
+  p([[x,top],[x-w+2,base-5],[x-w,base-2],[x-w+3,base-2],[x-w+1,base],[x+w-1,base],[x+w-3,base-2],[x+w,base-2],[x+w-2,base-5]],night?'#16483e':'#29654c');
+  p([[x,top+1],[x-w+2,base-4],[x-2,base-4],[x-w+3,base-1],[x+1,base-2]],night?'#347863':'#559b70');
+  for(let k=1;k<w-1;k+=3){r(x+k,base-3-(k%2),2,1,night?'#225a4d':'#367a56');r(x-k,base-5-(k%3),1,1,night?'#549381':'#86bd8b')}
+  for(let k=-w+2;k<w;k+=4)r(x+k,base-1,2,1,night?'#8ab7bd':'#dce9e5');
+  for(let k=-w+2;k<w;k+=Math.max(3,6-Math.floor(era/3))){
+   let by=base-3-Math.floor((w-Math.abs(k))/3),color=['#ffd36f','#e77d87','#84e7dc','#aebcfa'][(j+Math.abs(k))%4];
+   bulbs.push([x+k,by,color]);r(x+k,by,2,2,night?color:['#d19c52','#ce666d','#62b5a3','#919ed5'][(j+Math.abs(k))%4])
+  }
+ }
+ let sy=y-5-4*Math.floor(h/6)-Math.floor(h/2.5)-2;
+ if(night)glow(x,sy,era>=8?9:6,'#ffdb81');
+ festivalStar(x,sy,'#ffda73');bulbs.push([x,sy,'#fff5c8']);
+ for(let i=0;i<Math.min(6,2+era);i++){let gx=x-wide+2+i*4,gy=y+2+(i%2)*2; r(gx,gy-3,4,4,['#bc5e63','#569d91','#ba9561'][i%3]);r(gx+1,gy-3,1,4,'#ffe2a0');r(gx,gy-2,4,1,'#ffe2a0')}
+}
+function winterStall(x,y,i,era,night){
+ const roof=['#a64754','#377b72','#526992','#78548a'][i%4],wood=era>=7?'#677d89':'#77543e';
+ if(night)glow(x,y-4,10,'#ffc36e');
+ r(x-8,y,17,3,'#182c3655');r(x-7,y-12,15,13,wood);r(x-5,y-9,11,7,night?'#b77a43':'#dab984');
+ r(x-9,y-11,19,3,roof);p([[x-9,y-11],[x-5,y-16],[x+4,y-16],[x+10,y-11]],roof);
+ r(x-5,y-16,10,1,'#e5e7df');r(x-8,y-12,18,1,'#e5e7df');
+ for(let j=-7;j<=7;j+=4)r(x+j,y-11,2,3,'#e4d0ac');
+ r(x-7,y-8,2,8,'#4c4039');r(x+6,y-8,2,8,'#4c4039');r(x-8,y-2,17,2,'#b98e62');
+ for(let j=0;j<3;j++){let a=x-4+j*4;if(i%2===0){r(a,y-5,3,3,'#f4d9a9');r(a+2,y-4,2,1,'#f4d9a9')}else{r(a,y-6,3,4,['#d97578','#75bca3','#e5bd71'][j]);r(a+1,y-6,1,4,'#ffe9ac')}}
+ if(i%2===0){ // steam is drawn separately below
+  r(x+2,y-7,1,1,'#d8d8cc')
+ }
+ if(era>=5){r(x-6,y-14,2,2,night?'#ffde90':'#c9b483');r(x+5,y-14,2,2,night?'#ffde90':'#c9b483')}
+}
+function festivalString(a,era,night,bulbs){
+ let [x,y,x2,y2]=a;
+ r(x,y-10,2,11,'#836b51');r(x2,y2-10,2,11,'#836b51');
+ for(let k=0;k<=x2-x;k+=2){let t=k/(x2-x),yy=y-10+(y2-y)*t+Math.sin(t*Math.PI)*4;r(x+k,yy,2,1,night?'#9a8064':'#645849');
+  if(k%6===0){let color=['#ffd588','#9eebd8','#e898a5','#afbcff'][Math.floor(k/6)%4];if(night&&era>=8)glow(x+k,yy+2,3,color);r(x+k,yy+1,2,2,night?color:'#d4bc88');bulbs.push([x+k,yy+2,color])}
+ }
+}
+function starFestivalDecor(era,night,star,env){
+ const plan=star?starFestivalPlans.crystal:starFestivalPlans.normal,stamp=[era,night,star].join('/');
+ if(stamp!==starFestivalStamp||!starFestivalCache){
+  starFestivalStamp=stamp;const old=g;starFestivalCache=layer();g=starFestivalCache.getContext('2d');g.scale(2,2);g.imageSmoothingEnabled=false;starFestivalBulbs=[];
+  try{
+   const [x,y]=plan.tree;if(night)glow(x,y-11,era>=7?27:19,era>=8?'#66dfdc':'#f7bd63');
+   festivalTree(x,y,era,night,starFestivalBulbs);
+   for(let i=0;i<Math.min(plan.stalls.length,2+Math.floor(era/3));i++)winterStall(...plan.stalls[i],i,era,night);
+   for(let i=0;i<Math.min(plan.strings.length,1+Math.floor(era/2));i++)festivalString(plan.strings[i],era,night,starFestivalBulbs);
+   for(let i=0;i<Math.min(plan.lanterns.length,2+Math.floor(era/3));i++){
+    let [a,b]=plan.lanterns[i];if(night)glow(a,b-6,era>=8?9:6,era>=8?'#7af9e2':'#ffca75');
+    r(a,b-6,1,7,'#765938');r(a-2,b-9,5,5,'#554537');r(a-1,b-8,3,3,night?'#ffdd88':'#d8bc80');r(a-2,b-10,5,1,'#a48762')
+   }
+   if(era>=8){for(let i=0;i<6;i++){let a=i*Math.PI/3,px=x+Math.cos(a)*17,py=y+Math.sin(a)*6; if(night)glow(px,py,5,'#6cf3e4');r(px-1,py-2,3,4,'#45b6ba');r(px,py-3,1,4,'#c3fff0')}}
+  }finally{g=old}
+ }
+ g.drawImage(starFestivalCache,0,0,W,H);
+ if(night){ // only a handful of pixels change per frame; no new gradients here
+  let phase=Math.floor(tick/5);
+  for(let i=0;i<Math.min(12,starFestivalBulbs.length);i++){let [x,y,col]=starFestivalBulbs[(phase+i*7)%starFestivalBulbs.length];r(x,y,1,1,(i+phase)%3===0?'#fff9e5':col)}
+  if(era>=7)for(let i=0;i<6;i++){let a=tick/35+i*Math.PI/3,x=plan.tree[0]+Math.cos(a)*19,y=plan.tree[1]-23+Math.sin(a)*8;r(x,y,1,1,'#c2fff1')}
+ }
+ if(!['rain','thunder'].includes(env.mode))for(let i=0;i<Math.min(plan.stalls.length,2+Math.floor(era/3));i+=2){let [x,y]=plan.stalls[i];r(x-2+Math.sin(tick/12+i),y-18-Math.floor(tick/7+i)%4,1,2,night?'#d5e9ed88':'#e4e9e0aa')}
+}
+function clearStarFestival(){if(starFestivalCache){starFestivalCache=null;starFestivalStamp='';starFestivalBulbs=[]}}
+// Visits are routed by existing graph; residents return to their normal jobs/homes.
+function festivalVisit(v,hr,star){
+ if(hr<10||hr>=22)return null;
+ if(hr<17&&v.id%3!==0)return null;
+ if(hr>=17&&v.id%5===4)return null; // keep some ordinary town activity in the evening
+ const n=(v.starVisits||0)+v.id,plan=star?starFestivalPlans.crystal:starFestivalPlans.normal;
+ // Alternate gift shopping, hot drinks, and tree/lantern visits.
+ const action=['starGift','starDrink','starLantern'][n%3];
+ v.starVisits=(v.starVisits||0)+1;
+ const spot=action==='starLantern'?(n%2===0?0:1):action==='starDrink'?(n%2===0?1:2):(n%2===0?2:3);
+ return {action,goal:plan.goals[spot]}
+}
+function festivalResident(v){
+ if(!v.activity||!v.activity.startsWith('star'))return;
+ const x=5,y=-8;
+ if(v.activity==='starGift'){r(x-1,y-1,5,5,'#bb5362');r(x+1,y-1,1,5,'#ffe3a1');r(x-1,y+1,5,1,'#ffe3a1')}
+ else if(v.activity==='starDrink'){r(x,y,3,4,'#f7ddaa');r(x+3,y+1,1,2,'#f7ddaa');if(!v.path.length)r(x+1,y-2-Math.floor(tick/8)%3,1,1,'#e2ebed')}
+ else{r(x+1,y-2,1,2,'#d9b782');r(x,y,3,4,'#745036');r(x+1,y+1,1,2,'#ffde85')}
+ r(-3,-12,6,1,'#a84055');r(-2,-11,2,2,'#b95f6c')
+}
+
 // Lv.10 plate has its own street network. Keep the original node IDs for jobs and homes.
 let crystalMap=null,crystalActive=false;
 function crystalReady(d,count){
@@ -494,17 +592,18 @@ function starWalker(v,env){
 let last=performance.now();
 function draw(){let now=Date.now(),dt=Math.min(.25,(performance.now()-last)/1000);last=performance.now();tick++;let env=environment(Math.floor(now/600000)*600000),hr=new Date(Math.floor(now/600000)*600000+32400000).getUTCHours(),night=env.light<.45,D=days(),count=(economy(),eco.buildings),rain=weatherCode>=51&&!(weatherCode>=71&&weatherCode<=77)&&weatherCode!==85&&weatherCode!==86,snow=weatherCode>=71&&weatherCode<=77||weatherCode===85||weatherCode===86;
 let ctx=encounterContext(env,now);if(now>=next&&now>=until&&!expedition&&now+30000<nextTrip){next=now+120000+Math.random()*240000;startEncounter(ctx,now)}
-let star=crystalReady(D,count);if(star)crystalScene(env);else{ground(count);
+let fest=festival(now),starlight=fest==='星灯祭',star=crystalReady(D,count);if(star)crystalScene(env);else{ground(count);
 r(0,0,W,20,'#31586e');for(let i=0;i<40;i++)r((i*23+tick/3)%W,(i*7)%18,6,1,'#739bac');r(0,20,W,3,'#a8a381');
 villageTrees();villageProps(count);skyline(eraAt(D),night);
 streets(count,D);
 if(D>=3)lamps(false);}
-while(villagers.length<Math.min(16,6+(count-4)*2)){let i=villagers.length;villagers.push(newVillager(i,i%4))}for(let i=0;i<villagers.length;i++)update(villagers[i],i,dt,hr);
+while(villagers.length<Math.min(16,6+(count-4)*2)){let i=villagers.length;villagers.push(newVillager(i,i%4))}for(let i=0;i<villagers.length;i++)update(villagers[i],i,dt,hr,starlight,star);
 if(!star){if(env.mode==='snow'){for(let i=0;i<count;i++)if(i!==4&&i!==8&&i!==11)scaledBuilding(i,()=>{for(let j=0;j<8;j++)r(17-j*2,-46+j*2,j*4+2,1,'#e7eef0')});for(let i=0;i<35;i++)r((i*73)%W,25+(i*43)%190,4,1,'#dbe8e6')}if(env.mode==='rain'||env.mode==='thunder'){for(let [x,y] of [[56,83],[122,85],[170,131],[76,176],[214,149],[235,207]]){r(x-3,y,7,2,'#6c8790');r(x-2,y,4,1,'#a0b8bf')}}tint(env);if(night&&D>=3)lamps(true);illuminate(night);}
+if(starlight)starFestivalDecor(eraAt(D),night,star,env);else clearStarFestival();
 villagers.filter(v=>v.inside===null).sort((a,b)=>a.y-b.y).forEach(v=>star?starWalker(v,env):drawOutdoorVillager(v,count,env));if(star)tram();
-let fest=festival();if(fest){for(let [x,y] of [[139,108],[177,108],[134,137],[184,141]]){r(x,y-5,1,5,'#5a4e4e');r(x-2,y-3,5,4,night?'#ffd68a':'#bc6c58')}marketStalls(night);if(night)for(let i=0;i<12;i++){let a=i*Math.PI/6,rad=(tick%48)/3;r(160+Math.cos(a)*rad,24+Math.sin(a)*rad,2,2,i%2?'#e7bba3':'#ffe28b')}}
-if(now<until&&kind==='market')marketStalls(night);
-el('age').textContent='文明'+(eraAt(D)+1)+' '+eras[eraAt(D)][1]+'・'+D+'日目';el('event').textContent=(now<until?evt:fest?fest+'を開催中。':hr<6||hr>=22?'街は眠りについています。':hr<10?'農家が畑へ向かっています。':hr<17?'商人と職人が働いています。':'家路につく住民たち。');el('economy').textContent='金貨 '+eco.gold+' ｜ 食料 '+eco.food+' ｜ 木材 '+eco.wood+' ｜ 鉱石 '+eco.ore+' ｜ '+count+'棟 ｜ '+eras[eraAt(D)][2]+' '+(eco.civic.stock[eras[eraAt(D)][2]]||0);el('bookBtn').textContent='図鑑 '+foundCount+'/500';let exploring=heroScene(now);if(!exploring){drawEncounters(now);atmosphere(env,now);if(now<returnUntil&&now>=until)el('event').textContent=returnText}else if(expedition&&expedition.field.outdoor){atmosphere(env,now)}
+if(fest&&!starlight){for(let [x,y] of [[139,108],[177,108],[134,137],[184,141]]){r(x,y-5,1,5,'#5a4e4e');r(x-2,y-3,5,4,night?'#ffd68a':'#bc6c58')}marketStalls(night);if(night)for(let i=0;i<12;i++){let a=i*Math.PI/6,rad=(tick%48)/3;r(160+Math.cos(a)*rad,24+Math.sin(a)*rad,2,2,i%2?'#e7bba3':'#ffe28b')}}
+if(now<until&&kind==='market'&&!starlight)marketStalls(night);
+el('age').textContent='文明'+(eraAt(D)+1)+' '+eras[eraAt(D)][1]+'・'+D+'日目';el('event').textContent=(now<until?evt:starlight?(night?'星灯祭：星の灯りが街を彩ります。':'星灯祭：贈り物と温かな飲み物の市。'):fest?fest+'を開催中。':hr<6||hr>=22?'街は眠りについています。':hr<10?'農家が畑へ向かっています。':hr<17?'商人と職人が働いています。':'家路につく住民たち。');el('economy').textContent='金貨 '+eco.gold+' ｜ 食料 '+eco.food+' ｜ 木材 '+eco.wood+' ｜ 鉱石 '+eco.ore+' ｜ '+count+'棟 ｜ '+eras[eraAt(D)][2]+' '+(eco.civic.stock[eras[eraAt(D)][2]]||0);el('bookBtn').textContent='図鑑 '+foundCount+'/500';let exploring=heroScene(now);if(!exploring){drawEncounters(now);atmosphere(env,now);if(now<returnUntil&&now>=until)el('event').textContent=returnText}else if(expedition&&expedition.field.outdoor){atmosphere(env,now)}
 }
 try{let w=read('weather');if(w)showWeather(w)}catch(e){}
 let bookPage=0,bookCategory='',bookRank='',bookFilter='',bookQuery='',bookSelected=0;
