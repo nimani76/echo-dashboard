@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - companion.html
       - star-town.js
       - adventure_fields.js
       - combat.js
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public
-          cp index.html adventure_fields.js combat.js hero_art.js hero-preview.html star-town.js public/
+          cp index.html companion.html adventure_fields.js combat.js hero_art.js hero-preview.html star-town.js public/
           node --check star-town.js
           test -s public/star-town.js
           node --check hero_art.js
