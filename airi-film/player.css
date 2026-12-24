@@ -24,14 +24,6 @@
   background:linear-gradient(235deg,#2c1727a8,transparent 46%),
     linear-gradient(325deg,#3316294d,transparent 28%)
 }
-.movie main {top:9%;right:5%;font-size:clamp(14px,1.75vw,23px)}
-.movie #clock {font-size:min(10vw,19vh);font-weight:300}
-.movie #name {margin:0 0 1em}
-.movie #weather {
-  margin-top:1em;border:1px solid #fff3;background:#301f2c66;
-  backdrop-filter:blur(15px);min-width:0;font-size:.92em;padding:.7em 1em;
-}
-.movie #weather:has(#temp:empty) #now,.movie #weather:has(#temp:empty) #detail {display:none}
 .movie #quiet,.movie #townLink,.movie #options {
   background:#301c3066;border:1px solid #ffffff36;backdrop-filter:blur(14px)
 }
@@ -68,11 +60,6 @@
 #settings #restoreMovie,#settings #changeLight,#settings a {border-top:1px solid #ffffff32}
 @media (orientation:portrait) {
   .movie #shade {background:linear-gradient(225deg,#321529ad,transparent 35%),linear-gradient(0deg,#32152977,transparent 24%)}
-  .movie main {top:4%;font-size:14px;right:5%}
-  .movie #clock {font-size:13vw}
-  .movie #weather {position:static;font-size:clamp(11px,2.7vw,14px);display:inline-block;padding:.52em .75em;margin-top:.3em}
-  .movie #detail,.movie #place:has(~ #now #temp:not(:empty)) {display:none}
-  .movie #name {display:none}
   .movie #quiet {left:5%;right:auto;top:4%}
   .movie #townLink {top:4%;left:calc(5% + 50px);min-height:44px;font-size:12px;padding:0 .82em}
   #movieBar {bottom:max(5%,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);white-space:nowrap}
@@ -91,9 +78,6 @@
   #cinema #near {object-position:42.5% center}
 }
 @media (max-height:520px) and (orientation:landscape) {
-  .movie main {top:6%;font-size:14px}
-  .movie #name {margin-bottom:.5em}
-  .movie #weather {margin-top:.6em}
   #movieBar {font-size:14px}
   #movieLink {bottom:17%;font-size:12px}
 }

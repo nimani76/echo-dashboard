@@ -1,0 +1,135 @@
+/* Clock, current conditions and the two forecast rows share the room's right edge. */
+main {
+  --glass:linear-gradient(140deg,#1b2339d9,#23233ad1 55%,#2f2134cb);
+  --edge:1px solid #dceaff40;
+  --line:1px solid #dceaff35;
+  --panel:22.2em;
+  position:absolute;
+  top:5%;right:4%;
+  pointer-events:none;
+  font-size:min(1.63vw,2.68vh,20px);
+  line-height:1.3;
+  font-variant-numeric:tabular-nums;
+  color:#f8faff;
+  text-shadow:0 1px 5px #10112e6b;
+}
+@media (orientation:landscape) {
+  main {
+    width:var(--panel);
+    background:var(--glass);
+    border:var(--edge);
+    border-radius:1.45em;
+    padding:.9em 1.16em;
+    box-shadow:0 6px 32px #25162f33;
+    backdrop-filter:blur(16px);
+  }
+  .movie #movieBar {right:4%}
+  .touch #mode {right:auto;left:calc(4.5% + 8em);font-size:.78em}
+  .touch #movieLink,.touch #mode {bottom:16%}
+}
+main header,.current,#place,.conditions,#rain,#todayRange {
+  display:flex;align-items:center;
+}
+main header,#rain {justify-content:space-between}
+#clock {
+  font:500 4.48em/1 'Segoe UI',system-ui,sans-serif;
+  letter-spacing:-.056em;
+  margin-left:-.05em;
+  font-variant-numeric:tabular-nums;
+}
+.location {text-align:right;line-height:1.48;font-size:.94em}
+#date {font-weight:600;white-space:nowrap}
+#place {gap:.2em;justify-content:flex-end;color:#deebff}
+#place svg {fill:none;stroke:currentColor;stroke-width:1.8;width:1em;height:1em}
+#ws {font-size:.86em;color:#c9d6e8}
+.current {gap:1.22em;padding:.72em 0 .84em}
+.wi {display:block;margin:auto;width:2.85em;height:2.85em}
+.current .wi,#weatherIcon {width:5.2em;height:5.2em}
+.conditions {gap:.8em}
+#temp {font-size:2.68em;line-height:1.12;letter-spacing:-.05em;font-weight:600}
+#weather {color:#e1edfc;font-size:.97em}
+#todayRange {gap:.85em;white-space:nowrap;margin-top:.3em}
+.high {color:#ffb599}
+.low {color:#a1d4ff}
+#rain {font-weight:600;color:#deedff}
+#rain b {font-size:1.38em;color:#9ddaff}
+#hourlyRain {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.22em;margin:.5em 0 .8em}
+.hourRain {
+  text-align:center;
+  border-radius:.47em;
+  background:#90bde222;
+  padding:.36em .14em;
+  font-size:.88em;
+  color:#dceafb;
+}
+.hourRain b {display:block;color:#b8e2ff;font-size:1.07em}
+.rainTrack {height:3px;margin:.36em .2em 0;background:#badcff40;border-radius:3px;overflow:hidden}
+.rainTrack i {display:block;background:#87ceff;height:100%}
+#forecast {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:var(--line);padding-top:.72em}
+.forecast-day {font-weight:600}
+.forecast-day + .forecast-day {border-left:var(--line)}
+.forecast-day small {font-size:.84em;font-weight:400;color:#daebfb}
+.forecast-day .wi {margin:.08em auto .14em}
+/* On squarer screens the right eye moves behind the forecast unless the crop follows Airi. */
+@media (orientation:landscape) and (max-aspect-ratio:8/5) {
+  .movie:not(.clean) #approach {object-position:calc(31% + 25% * var(--follow,0)) center}
+  .movie:not(.clean) #near {object-position:56% center}
+}
+@media (orientation:landscape) and (max-height:440px) {
+  main {top:4%;padding:.7em 1em;font-size:min(1.67vw,2.78vh)}
+  #clock {font-size:4.12em}
+  .current {padding:.4em 0}
+  .current .wi,#weatherIcon {width:4.4em;height:4.4em}
+  #hourlyRain {margin:.28em 0 .5em}
+  #forecast {padding-top:.4em}
+  .forecast-day .wi {width:2.42em;height:2.42em}
+  .movie #movieBar {bottom:6%}
+}
+@media (orientation:portrait) {
+  main {
+    inset:0;
+    font-size:clamp(11px,min(3.52vw,1.8vh),18px);
+  }
+  main header {
+    position:absolute;right:5%;top:3.5%;
+    flex-direction:column-reverse;
+    align-items:flex-end;
+  }
+  .location {display:contents}
+  #clock {font-size:4em}
+  #date {font-size:1.03em;order:1;margin-bottom:.22em}
+  #ws {order:-2}
+  #place {order:-1;margin-top:.25em}
+  .current {
+    position:absolute;top:calc(4% + 52px);left:4%;
+    padding:0;gap:.52em;
+  }
+  .current .wi,#weatherIcon {width:3.95em;height:3.95em}
+  .conditions {gap:.54em}
+  #temp {font-size:1.94em}
+  #weather {font-size:.92em}
+  #todayRange {font-size:.9em;gap:.55em;margin-top:.1em}
+  .outlook {
+    position:absolute;bottom:calc(max(5%,env(safe-area-inset-bottom)) + 60px);left:4%;right:4%;
+    padding:.78em 1.2em .9em;
+    background:var(--glass);
+    border:var(--edge);
+    border-radius:1.36em;
+    backdrop-filter:blur(16px);
+  }
+  #hourlyRain {margin:.42em 0 .7em;gap:.32em}
+  #forecast {padding-top:.62em}
+  #shade {background:linear-gradient(#17162bc9,transparent 36%)}
+  .movie #shade {background:linear-gradient(#1f152b80,#20132b66 15%,transparent 28%)}
+  .movie:not(.clean) #cinema video {top:44%;height:min(62%,130vw)}
+  .touch .outlook {bottom:calc(4% + 109px)}
+  .touch .current {top:4%}
+  .touch #movieLink {top:calc(4% + 65px);bottom:auto}
+}
+@media (orientation:portrait) and (max-height:720px) {
+  .movie:not(.clean) #cinema video {top:42%;height:59%}
+  .outlook {padding:.55em 1.1em .6em}
+  #hourlyRain {margin:.25em 0 .48em}
+  #forecast {padding-top:.45em}
+  .forecast-day .wi {width:2.5em;height:2.5em}
+}

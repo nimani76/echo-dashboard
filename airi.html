@@ -12,20 +12,12 @@ button,a{cursor:pointer;border:0;background:none;text-decoration:none}
 #stage,#shade,#effects{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 
 #shade{pointer-events:none}
-main{position:absolute;left:5%;top:9%;text-shadow:0 2px 12px #09112585;pointer-events:none}
-#date{letter-spacing:.08em;font-weight:500}
-#clock{font:300 min(12vw,23vh)/1.16 'Segoe UI',sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.055em}
-#weather{margin-top:3vh;background:#10203c77;border:1px solid #ffffff42;border-radius:19px;padding:1.6vh 2vw;display:inline-block;min-width:23vw}
-#now{display:flex;align-items:center;gap:.45em;font-size:.9em}
-#temp{font-size:1.8em;font-weight:500}.wi{width:2.7em}
-#detail,#place{font-size:.8em;color:#f4f6ff}#place{display:flex;justify-content:space-between;gap:1em}
+
 nav{position:absolute;bottom:5%;left:5%;right:5%;display:flex;gap:10px}
 nav>*{background:#10203c91;border:1px solid #ffffff50;display:flex;align-items:center;gap:.55em;padding:0 1.15em;border-radius:30px;min-height:44px;font-size:.85em}
 nav svg{width:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 #effects{pointer-events:none}#effects i{position:absolute;color:#ffe6ad;font-style:normal;text-shadow:0 0 8px #ff966c;animation:fly 1.1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(35deg);opacity:0}}
-
-main{left:auto;right:5%;text-align:right;top:12%}
 
 body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 30% 76%,#f8b6c4,transparent 53%),linear-gradient(167deg,#253463 5%,#5d5c9e 48%,#d695b3 86%,#ffdfd4)}
 body.day{background:radial-gradient(ellipse at 32% 74%,#ffe2da,transparent 49%),linear-gradient(153deg,#559dd1,#4986bd 55%,#c4d5f1 86%,#fff2eb)}
@@ -37,27 +29,13 @@ body,html{height:100%}
 #avatar{width:100%;height:100%;display:block;pointer-events:none}
 #dust i{width:2px;height:2px;border-radius:50%;position:absolute;background:white;box-shadow:0 0 8px 2px #fff6d9aa;animation:glow 4s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.13}to{opacity:.92;transform:translate(2px,-9px)}}
-main{top:14%;right:6%}
-#name{display:flex;align-items:center;justify-content:flex-end;gap:.75em;font:600 .7em 'Segoe UI',sans-serif;letter-spacing:.28em;color:#ffebd3;margin-bottom:.5em}
-#name:before{content:'';height:1px;width:3.5em;background:#ffebd399}
-#date{letter-spacing:.1em;margin-bottom:1vh}
-#weather{padding:1em 1.25em;background:#16254c59;min-width:26vw;text-align:left}
-#now{margin:.24em 0}
-#temp{font-weight:500}
-#desc{margin-left:auto}
-#detail{white-space:nowrap}
+
 #pat{background:#ffeddf;color:#613750}
 #quiet{position:absolute;left:4.5%;top:6%;display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;padding:0;background:#232d543d}
 #quiet svg{width:20px;stroke:white;stroke-width:1.7;fill:none}
 body.clean main,body.clean nav,body.clean #shade{display:none}body.clean #quiet{opacity:.25}
 @media(prefers-reduced-motion:reduce){#dust i,#effects i{animation:none}}
-@media(min-aspect-ratio:5/4){
-main{top:8%;font-size:min(2.15vw,4.1vh,23px)}
-#weather{padding:.72em 1.1em;margin-top:2.4vh}
-#clock{font-size:min(12vw,21vh)}
-nav{right:6%}
-}
-@media(min-aspect-ratio: 5/2){main{top:4%}#clock{font-size:18vh}#weather{margin-top:1vh}}
+@media(min-aspect-ratio:5/4){nav{right:6%}}
 
 #townLink{position:absolute;left:calc(4.5% + 54px);top:6%;display:flex;align-items:center;justify-content:center;gap:.5em;height:44px;padding:0 1.05em;font-size:.82em;color:#fff;background:#20274585;border:1px solid #ffffff55;border-radius:24px;text-decoration:none;touch-action:manipulation}
 #townLink svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -71,7 +49,7 @@ nav{pointer-events:none}nav button{pointer-events:auto}
 #shade{background:linear-gradient(270deg,#22162993,transparent 39%),linear-gradient(0deg,#28152868,transparent 20%)}
 #light{position:absolute;inset:0;pointer-events:none;transition:opacity 1s;background:linear-gradient(115deg,#2625656b,#21163429 48%,#15103873)}
 .day #light{opacity:0}
-#weather,nav button,#townLink,#quiet,#mode{background:#271c359e;box-shadow:0 3px 14px #28122c20}
+nav button,#townLink,#quiet,#mode{background:#271c359e;box-shadow:0 3px 14px #28122c20}
 #dust{pointer-events:none;position:absolute;inset:0}
 #quiet,#townLink{top:5%}
 #mode{position:absolute;right:6%;bottom:16%;top:auto;border-radius:32px;padding:.45em .9em;font-size:.72em;border:1px solid #fff4}
@@ -80,27 +58,22 @@ body.clean #mode{display:none}
 #visit svg{width:1.25em}
 #visit:active,nav button:active{transform:scale(.96)}
 @media(max-aspect-ratio:5/4){
- main{top:12%;right:4%}
- #weather{font-size:1.65vw}
  nav{gap:5px;left:3%;right:3%}
  nav button{font-size:1.8vw;padding:0 .88em}
 }
 @media(orientation:portrait){
- main{top:4%;right:5%}
  #shade{background:linear-gradient(#20142daa,transparent 32%,transparent 75%,#25163099)}
- #weather{position:fixed;top:4vh;left:4%;margin:0;font-size:2.8vw}
- #name{display:none}#date{font-size:3.35vw}#clock{font-size:14vw}
+
  #quiet,#mode,#townLink{top:auto;bottom:calc(4% + 56px);height:40px}
  #quiet{right:4%;left:auto}#mode{right:calc(4% + 51px);font-size:3vw}
  nav{bottom:4%}nav button{font-size:3vw;padding:0 .62em}
 }
 @media(max-height:520px) and (orientation:landscape){
  nav{bottom:3%;gap:6px}nav button{min-height:40px;font-size:min(1.9vw,3.8vh);padding:0 .85em}
- main{top:5%}#clock{font-size:18vh}#mode{bottom:17%}
- #weather{margin-top:1.2vh}
 }
 </style>
-<link rel="stylesheet" href="airi-film/player.css">
+<link rel="stylesheet" href="airi-film/player.css?v=2">
+<link rel="stylesheet" href="airi-film/weather.css">
 <body>
 <script>
 document.body.className = new URLSearchParams(location.search).get('mode')==='touch'?'touch':'movie';
@@ -115,8 +88,28 @@ document.body.className = new URLSearchParams(location.search).get('mode')==='to
 <div id="stage" role="button" tabindex="0" aria-label="タップでウインク、頭をなでると笑顔、長押しでおでこコツン"><canvas id="avatar"></canvas></div>
 <div id="light"></div>
 <div id="shade"></div>
-<main><div id="name">✦　A I R I</div><div id="date"></div><div id="clock"></div>
-<div id="weather"><div id="place">市川市 <span id="note">天気取得中</span></div><div id="now"><span id="icon"></span><b id="temp"></b><span id="desc"></span></div><div id="detail"></div></div></main>
+<main aria-label="市川市の時計と天気">
+ <header>
+  <div id="clock"></div>
+  <div class="location">
+   <div id="date"></div>
+   <div id="place"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>市川市</div>
+   <span id="ws" role="status">天気取得中</span>
+  </div>
+ </header>
+ <section class="current" aria-label="現在の天気">
+  <div id="weatherIcon"></div>
+  <div>
+   <div class="conditions"><b id="temp">--°C</b><span id="weather"></span></div>
+   <div id="todayRange"><span class="high">最高 <b id="todayHigh">--°C</b></span><span class="low">最低 <b id="todayLow">--°C</b></span></div>
+  </div>
+ </section>
+ <section class="outlook" aria-label="市川市の予報">
+  <div id="rain">今日の最大降水確率 <b>--%</b></div>
+  <div id="hourlyRain" aria-label="今後6時間の降水確率"></div>
+  <div id="forecast" aria-label="明日から3日間の天気"></div>
+ </section>
+</main>
 <div id="effects"></div>
 
 <button id="loading" disabled>動きを読み込み中…</button><nav><button id="visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15 2 8.5A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 10 2.5C22 15 12 21 12 21Z"/></svg><span id="call">こっちに来て</span></button><button id="wink">ウインク</button><button id="pat">♡ なでる</button><button id="closeUp">おでこコツン</button></nav><button id="mode">夜の照明</button>
@@ -143,38 +136,17 @@ document.body.className = new URLSearchParams(location.search).get('mode')==='to
 </dialog>
 <a id="movieLink" href="?mode=movie">動画に戻る</a>
 <script src="airi-scene.js"></script>
+<script src="weather.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-function desc(c){return c===0?'快晴':c===1?'晴れ':c===2?'晴れ時々曇り':c===3?'曇り':c<=48?'霧':c<=57?'霧雨':c<=67?'雨':c<=77?'雪':c<=82?'にわか雨':c<=86?'にわか雪':'雷雨'}
-function weatherIcon(c,night=false){
-const sun='<circle cx="29" cy="28" r="12" fill="#FFD166"/><path d="M29 7v6m0 30v6M8 28h6m30 0h6M14 13l4 4m22 22 4 4m0-30-4 4M18 39l-4 4" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>';
-const moon='<path d="M37 8a20 20 0 1 0 19 30A23 23 0 0 1 37 8Z" fill="#F5DFA0"/><path d="M50 10v8m-4-4h8" stroke="#F5DFA0" stroke-width="2" stroke-linecap="round"/>';
-const cloud='<path d="M17 49a10 10 0 0 1-1-20 15 15 0 0 1 28-4 12 12 0 1 1 4 24Z" fill="#BCD1E3"/>';
-const rain='<path d="m21 53-4 8m18-8-4 8m18-8-4 8" stroke="#61B7FF" stroke-width="3" stroke-linecap="round"/>';
-const snow='<g fill="#E6F5FF"><circle cx="18" cy="56" r="2.5"/><circle cx="32" cy="60" r="2.5"/><circle cx="46" cy="55" r="2.5"/></g>';
-let body=c<=1?(night?moon:sun):c===2?(night?moon:sun)+cloud:c===3?cloud:c<=48?cloud+'<path d="M13 54h38M19 60h26" stroke="#9DB4C6" stroke-width="3" stroke-linecap="round"/>':c>=95?cloud+'<path d="m33 45-9 12h9l-4 7 15-14H34l5-5" fill="#FFD166"/>':(c>=71&&c<=77||c>=85&&c<=86)?cloud+snow:cloud+rain;
-return '<svg class="wi" viewBox="0 0 64 64" aria-hidden="true">'+body+'</svg>'}
-
 function clock(){
  const d=new Date(Date.now()+32400000);
  $('date').textContent=(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日 '+'日月火水木金土'[d.getUTCDay()]+'曜日';
  $('clock').textContent=d.toISOString().slice(11,16)
 }
 clock();setInterval(clock,1000);
-async function weather(){
- try{
- const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.72&longitude=139.93&current=temperature_2m,weather_code,is_day,precipitation,cloud_cover&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTokyo&forecast_days=4',{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
- if(!res.ok)throw Error();
- const {current:c,daily:d}=await res.json();
- $('temp').textContent=Math.round(c.temperature_2m)+'°';
- $('desc').textContent=desc(c.weather_code);
- $('icon').innerHTML=weatherIcon(c.weather_code,!c.is_day);
- $('note').textContent=c.time.slice(11,16)+' 現在';
- $('detail').textContent='最高 '+Math.round(d.temperature_2m_max[0])+'°　最低 '+Math.round(d.temperature_2m_min[0])+'°　降水 '+(d.precipitation_probability_max[0]??'–')+'%';
- }catch{$('note').textContent=$('temp').textContent?'前回の天気':'オフライン'}
-}
-weather();setInterval(weather,600000);window.addEventListener('online',weather);
+window.startWeather?.();
 
 function theme(day){document.body.classList.toggle('day',day);$('mode').textContent=day?'夜の照明':'夕方の照明'}
 let hour=(new Date().getUTCHours()+9)%24;theme(hour>=6&&hour<17);
