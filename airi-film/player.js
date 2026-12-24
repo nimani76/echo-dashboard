@@ -7,6 +7,16 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const message = $('movieNote'), file = $('localMovie');
   let current = sofa, localURL = '', pending = null, generation = 0, retry = null;
+  let framingFrame = 0;
+
+  // The portrait crop follows the shift from the window to the middle cushion.
+  // Use the clip clock so a pause, a slow network or a resumed tab stays in sync.
+  function frameApproach() {
+    const t = Math.max(0, Math.min(1, (approach.currentTime - 1.6) / 3));
+    const eased = t * t * (3 - 2 * t);
+    approach.style.setProperty('--follow', eased);
+    if (t < 1 && !approach.paused) framingFrame = requestAnimationFrame(frameApproach);
+  }
 
   // Preload separate movies. Do not replace the src of the visible player.
   for (const video of clips) {
@@ -70,8 +80,11 @@
       if (reduced.matches && video.loop) video.pause();
       // Keep the outgoing scene visible until the destination has a decoded frame.
       if (previous !== video) previous.pause();
-      cinema.classList.toggle('dissolve', !reduced.matches &&
-        (video === sofa || video === take));
+      cancelAnimationFrame(framingFrame);
+      if (video === approach) frameApproach();
+      // Match the slight variations of the seated pose, then cut on the
+      // continuous frame at the end of the approach, just before the blink.
+      cinema.classList.toggle('dissolve', previous !== video && video !== near);
       cinema.dataset.state = video.id;
       current = video;
       pending = null;
