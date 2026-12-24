@@ -11,6 +11,10 @@
 #cinema video,#cinema #still {object-fit:cover;object-position:31% 50%;opacity:0;pointer-events:none}
 #cinema #still {z-index:2;transition:opacity .45s ease}
 #cinema.changing #still {opacity:1;transition:none}
+#cinema[data-state="fall"] #fall,
+#cinema[data-state="sleep"] #sleep,
+#cinema[data-state="stir"] #stir,
+#cinema[data-state="wake"] #wake,
 #cinema[data-state="returning"] #returning,
 #cinema[data-state="sofa"] #sofa,
 #cinema[data-state="approach"] #approach,
@@ -19,6 +23,9 @@
 #cinema.dissolve {--fade:.36s}
 #cinema.dissolve[data-state="approach"],#cinema.dissolve[data-state="returning"] {--fade:.16s}
 #cinema.dissolve video {transition:opacity 0s var(--fade)}
+#cinema.dissolve[data-state="fall"] #fall,
+#cinema.dissolve[data-state="stir"] #stir,
+#cinema.dissolve[data-state="wake"] #wake,
 #cinema.dissolve[data-state="returning"] #returning,
 #cinema.dissolve[data-state="approach"] #approach,
 #cinema.dissolve[data-state="sofa"] #sofa,
@@ -62,7 +69,7 @@
 #settings #pickMovie {text-align:center;background:#fff1e7;color:#562d43;border-radius:16px;font-weight:600}
 #settings #fileStatus {font-size:13px;color:#f4d9d5;line-height:1.65}
 #settings #restoreMovie,#settings a {border-top:1px solid #ffffff32}
-#lighting {margin:0 0 1.25em}
+#lighting {margin:0 0 .85em}
 #lighting > div:first-child {display:flex;justify-content:space-between;align-items:center;gap:.5em}
 #lightTitle {font-size:.92em;font-weight:500}
 #lightStatus {font-size:.8em;color:#f4d9d5}
@@ -74,6 +81,25 @@
 #changeLight button[aria-pressed="true"] {background:#fcd9c6;color:#55273b;font-weight:600}
 #changeLight button:focus-visible {outline:2px solid #ffc196;outline-offset:2px}
 #cinema #near {--follow:1}
+#cinema #sleep,#cinema #stir {--follow:-.32;--lift:1}
+#callAiri .sun,#callAiri.asleep svg:first-child {display:none}
+#callAiri.asleep .sun {display:block;fill:none;color:#fcd9a6}
+#callAiri.asleep {background:#322943d9;color:#ffe6d2;border:1px solid #ffe6d23b}
+.movie main,.movie #movieBar,.movie #townLink,.movie #quiet {transition:opacity 1.5s}
+.movie.sleeping main {opacity:.76}
+.movie.sleeping #movieBar,.movie.sleeping #townLink,.movie.sleeping:not(.clean) #quiet {opacity:.8}
+.movie.sleeping #movieBar:focus-within,.movie.sleeping #movieBar:hover {opacity:1}
+#settings #bedtime {
+  display:flex;gap:.55em;align-items:center;border:1px solid #ccbffe42;
+  background:#57446a99;border-radius:16px;color:#ffe6cf;padding:.86em 1em;margin-bottom:.72em;
+}
+#bedtime svg {height:1.2em;width:1.2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#bedtime small {margin-left:auto;color:#efdef9;font-size:.75em}
+#bedtime:disabled {opacity:.65}
+@media (max-width:385px) {
+  #settings #bedtime {flex-wrap:wrap}
+  #bedtime small {flex-basis:100%;margin-left:2.25em}
+}
 #cinema #take {--follow:.41}
 @media (orientation:portrait) {
   .movie #shade {background:linear-gradient(225deg,#321529ad,transparent 35%),linear-gradient(0deg,#32152977,transparent 24%)}
@@ -81,6 +107,8 @@
   .movie #townLink {top:4%;left:calc(5% + 50px);min-height:44px;font-size:12px;padding:0 .82em}
   #movieBar {bottom:max(5%,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);white-space:nowrap}
   #movieLink {bottom:calc(4% + 105px)}
+  /* Leave room for the forecast as Airi lowers her head to the cushion. */
+  .movie:not(.clean) #cinema video {transform:translateY(calc(-50% - 8% * var(--lift,0)))}
   #cinema::before {
     content:"";position:absolute;inset:-15%;
     background:linear-gradient(#3f1e37b0,#ca877830 54%,#311726b8),var(--poster,url(poster.webp)) 32% center/cover;
@@ -93,6 +121,10 @@
   }
 }
 @media (max-height:520px) and (orientation:landscape) {
+  #settings {padding-top:10px;padding-bottom:12px}
+  #settings header {margin-bottom:4px}
+  #settings #fileStatus {margin:.65em 0}
+  #settings #touchLink {padding-bottom:0}
   #movieBar {font-size:14px}
   #movieLink {bottom:17%;font-size:12px}
 }

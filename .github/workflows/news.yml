@@ -47,6 +47,10 @@ jobs:
               test -s "airi-film/$period/$file"
             done
           done
+          for scene in drowsy doze fall sleep stir wake wake-night; do
+            test -s "airi-film/night/$scene.mp4"
+          done
+          test -s airi-film/night/sleep.webp
           test -s airi-film/player.css && test -s airi-film/weather.css
           cp -r airi-film public/
           test -s public/star-town.js

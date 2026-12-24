@@ -72,7 +72,7 @@ body.clean #mode{display:none}
  nav{bottom:3%;gap:6px}nav button{min-height:40px;font-size:min(1.9vw,3.8vh);padding:0 .85em}
 }
 </style>
-<link rel="stylesheet" href="airi-film/player.css?v=3">
+<link rel="stylesheet" href="airi-film/player.css?v=4">
 <link rel="stylesheet" href="airi-film/weather.css?v=2">
 <body>
 <script>
@@ -83,6 +83,10 @@ document.body.className = new URLSearchParams(location.search).get('mode')==='to
  <video id="approach" muted playsinline preload="auto"></video>
  <video id="near" muted playsinline loop preload="auto"></video>
  <video id="returning" muted playsinline preload="auto"></video>
+ <video id="fall" muted playsinline preload="none"></video>
+ <video id="sleep" muted playsinline loop preload="none"></video>
+ <video id="stir" muted playsinline preload="none"></video>
+ <video id="wake" muted playsinline preload="none"></video>
  <canvas id="still" width="848" height="480" aria-hidden="true"></canvas>
  <video id="take" muted playsinline preload="auto"></video>
 </section>
@@ -120,6 +124,7 @@ document.body.className = new URLSearchParams(location.search).get('mode')==='to
 <div id="movieBar">
  <button type="button" id="callAiri">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C10 19 2 14 2 8a5.35 5.35 0 0 1 10-2 5.35 5.35 0 0 1 10 2c0 6-8 11-10 13Z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   <span>こっちに来て</span>
  </button>
  <button type="button" id="options" aria-label="再生設定" aria-haspopup="dialog">
@@ -139,6 +144,11 @@ document.body.className = new URLSearchParams(location.search).get('mode')==='to
    <button value="night">夜</button>
   </div>
  </section>
+ <button id="bedtime">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/><path d="M17 2v7m-3.5-3.5h7"/></svg>
+  <span>おやすみ</span>
+  <small>自動睡眠　23時〜翌5時</small>
+ </button>
  <button id="pickMovie">接近動画を選ぶ</button>
  <input type="file" id="localMovie" accept="video/*" hidden>
  <p id="fileStatus">選んだ動画はこの端末だけで再生します。ページを閉じると元に戻ります。</p>
@@ -339,5 +349,5 @@ resume();
 }
 }
 </script>
-<script src="airi-film/player.js?v=3"></script>
+<script src="airi-film/player.js?v=4"></script>
 </body></html>
