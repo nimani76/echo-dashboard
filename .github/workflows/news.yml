@@ -7,6 +7,7 @@ on:
       - index.html
       - companion.html
       - airi.html
+      - 'airi-film/**'
       - airi-room.webp
       - airi-costume.webp
       - airi-scene.js
@@ -38,6 +39,9 @@ jobs:
           node -e "const f=require('./airi-frames.json');if(Object.keys(f).length!==105||!f.g6_2)throw Error('Incomplete Airi frames')"
           node --check star-town.js
           node --check airi-scene.js
+          node --check airi-film/player.js
+          for file in sofa.mp4 approach.mp4 near.mp4 poster.webp player.css; do test -s "airi-film/$file"; done
+          cp -r airi-film public/
           test -s public/star-town.js
           node --check hero_art.js
           node -e "const a=require('./hero_art.js');const seen=new Set();for(let j=0;j<4;j++)for(let t=0;t<6;t++){const p=a.pixels(j,t);if(p.length!==32||p.some(r=>r.length!==32)||new Set(p.flat().filter(Boolean)).size>16)throw Error('Invalid sprite');seen.add(JSON.stringify(p))}if(seen.size!==24)throw Error('Duplicate design');console.log('24 unique sprites validated')"

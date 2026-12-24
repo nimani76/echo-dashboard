@@ -1,0 +1,99 @@
+.touch #cinema,.touch #movieBar,.movie #movieLink,
+.movie #sky,.movie #avatar,.movie #effects,.movie nav,.movie #mode,.movie #loading,
+.movie.clean #movieBar,.clean #movieLink {display:none}
+
+#movieLink {
+  position:absolute;left:4.5%;bottom:16%;background:#28192ebd;
+  font-size:.78em;padding:.7em 1.2em;border-radius:100px;
+}
+#cinema,#cinema video {position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+#cinema {isolation:isolate;background:#482e34}
+#cinema video {object-fit:cover;object-position:31% 50%;opacity:0;pointer-events:none}
+#cinema[data-state="sofa"] #sofa,
+#cinema[data-state="approach"] #approach,
+#cinema[data-state="near"] #near,
+#cinema[data-state="take"] #take {opacity:1;z-index:1}
+#cinema.dissolve video {transition:opacity 0s .36s}
+#cinema.dissolve[data-state="sofa"] #sofa,
+#cinema.dissolve[data-state="take"] #take {transition:opacity .36s ease}
+.movie #stage {touch-action:manipulation}
+.movie #shade {
+  background:linear-gradient(235deg,#2c1727a8,transparent 46%),
+    linear-gradient(325deg,#3316294d,transparent 28%)
+}
+.movie main {top:9%;right:5%;font-size:clamp(14px,1.75vw,23px)}
+.movie #clock {font-size:min(10vw,19vh);font-weight:300}
+.movie #name {margin:0 0 1em}
+.movie #weather {
+  margin-top:1em;border:1px solid #fff3;background:#301f2c66;
+  backdrop-filter:blur(15px);min-width:0;font-size:.92em;padding:.7em 1em;
+}
+.movie #weather:has(#temp:empty) #now,.movie #weather:has(#temp:empty) #detail {display:none}
+.movie #quiet,.movie #townLink,.movie #options {
+  background:#301c3066;border:1px solid #ffffff36;backdrop-filter:blur(14px)
+}
+.movie #quiet {left:3.6%;top:5%}
+.movie #townLink {left:calc(3.6% + 54px);top:5%;bottom:auto;font-size:clamp(13px,1.25vw,18px)}
+#movieBar {
+  position:absolute;display:flex;align-items:center;gap:12px;bottom:6%;right:5%;
+  font-size:clamp(15px,1.4vw,20px)
+}
+#movieBar button {display:flex;align-items:center;justify-content:center;
+  min-height:max(46px,3em);border-radius:100px;box-shadow:0 4px 22px #2a0b2433}
+#movieBar svg {width:1.35em;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#callAiri {gap:.65em;background:#fff4e9;color:#542d40;padding:0 1.42em;font-weight:600;letter-spacing:.035em}
+#callAiri svg {color:#b35163;fill:#b35163}
+#callAiri.back svg {fill:none}
+#options {width:max(46px,3em)}
+#movieBar button:active {transform:scale(.97)}
+#movieNote {
+  position:absolute;bottom:17%;right:5%;padding:.8em 1em;border-radius:18px;
+  background:#251829df;max-width:min(92vw,26em);font-size:16px
+}
+#settings {
+  width:min(88vw,360px);max-height:85vh;overflow:auto;border:1px solid #fff5;
+  border-radius:26px;font-size:16px;background:#352536f2;color:#fff;
+  padding:16px 24px 24px;box-shadow:0 20px 80px #21162955
+}
+#settings::backdrop {background:#27142655;backdrop-filter:blur(5px)}
+#settings header {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#settings h2 {font-size:1.1em;margin:0}
+#settings button,#settings a {display:block;padding:.88em 0;min-height:44px;width:100%;text-align:left}
+#settings #closeSettings {font-size:26px;width:44px;text-align:center;padding:0}
+#settings #pickMovie {text-align:center;background:#fff1e7;color:#562d43;border-radius:16px;font-weight:600}
+#settings #fileStatus {font-size:13px;color:#f4d9d5;line-height:1.65}
+#settings #restoreMovie,#settings #changeLight,#settings a {border-top:1px solid #ffffff32}
+@media (orientation:portrait) {
+  .movie #shade {background:linear-gradient(225deg,#321529ad,transparent 35%),linear-gradient(0deg,#32152977,transparent 24%)}
+  .movie main {top:4%;font-size:14px;right:5%}
+  .movie #clock {font-size:13vw}
+  .movie #weather {position:static;font-size:clamp(11px,2.7vw,14px);display:inline-block;padding:.52em .75em;margin-top:.3em}
+  .movie #detail,.movie #place:has(~ #now #temp:not(:empty)) {display:none}
+  .movie #name {display:none}
+  .movie #quiet {left:5%;right:auto;top:4%}
+  .movie #townLink {top:4%;left:calc(5% + 50px);min-height:44px;font-size:12px;padding:0 .82em}
+  #movieBar {bottom:max(5%,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);white-space:nowrap}
+  #movieLink {bottom:calc(4% + 105px)}
+  #cinema::before {
+    content:"";position:absolute;inset:-15%;
+    background:linear-gradient(#3f1e37b0,#ca877830 54%,#311726b8),url(poster.webp) 32% center/cover;
+    filter:blur(25px)
+  }
+  #cinema video {
+    height:min(77%,140vw);top:50%;transform:translateY(-50%);object-position:28% 50%;
+    mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)
+  }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .movie main {top:6%;font-size:14px}
+  .movie #name {margin-bottom:.5em}
+  .movie #weather {margin-top:.6em}
+  #movieBar {bottom:5%;font-size:14px}
+  #movieLink {bottom:17%;font-size:12px}
+}
+@media (max-aspect-ratio:4/9) {
+  .movie #townLink {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  #cinema video {transition:none!important}
+}
