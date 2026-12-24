@@ -195,7 +195,10 @@
       sleeping() ? '起きて' : current === fall ? 'おやすみ…' : current === wake ? greeting :
       current === sofa ? 'こっちに来て' : current === returning ? 'ソファに戻っています' :
       returnQueued ? '戻るのをやめる' : 'ソファに戻る';
-    call.querySelector('span').textContent = text;
+    const iconOnly = current === sofa && !retry;
+    call.setAttribute('aria-label', text);
+    call.classList.toggle('icon-only', iconOnly);
+    call.querySelector('span').textContent = iconOnly ? '' : text;
     call.disabled = Boolean(pending || (!retry && [returning, fall, wake].includes(current)));
     call.classList.toggle('back', current !== sofa);
     call.classList.toggle('asleep', sleeping() || current === wake);

@@ -39,7 +39,7 @@
   background:#301c3066;border:1px solid #ffffff36;backdrop-filter:blur(14px)
 }
 .movie #quiet {left:3.6%;top:5%}
-.movie #townLink {left:calc(3.6% + 54px);top:5%;bottom:auto;font-size:clamp(13px,1.25vw,18px)}
+.movie #townLink {left:calc(3.6% + 54px);top:5%;bottom:auto}
 #movieBar {
   position:absolute;display:flex;align-items:center;gap:12px;bottom:8%;right:5%;
   font-size:clamp(15px,1.4vw,20px)
@@ -50,7 +50,9 @@
 #callAiri {gap:.65em;background:#fff4e9;color:#542d40;padding:0 1.42em;font-weight:600;letter-spacing:.035em}
 #callAiri svg {color:#b35163;fill:#b35163}
 #callAiri.back svg {fill:none}
-#options {width:max(46px,3em)}
+#options,#callAiri.icon-only {width:max(46px,3em);padding:0}
+#callAiri.icon-only span {display:none}
+#callAiri.icon-only svg {width:max(22px,1.35em)}
 #movieBar button:active {transform:scale(.97)}
 #movieNote {
   position:absolute;bottom:17%;right:5%;padding:.8em 1em;border-radius:18px;
@@ -104,7 +106,7 @@
 @media (orientation:portrait) {
   .movie #shade {background:linear-gradient(225deg,#321529ad,transparent 35%),linear-gradient(0deg,#32152977,transparent 24%)}
   .movie #quiet {left:5%;right:auto;top:4%}
-  .movie #townLink {top:4%;left:calc(5% + 50px);min-height:44px;font-size:12px;padding:0 .82em}
+  .movie #townLink {top:4%;left:calc(5% + 54px)}
   #movieBar {bottom:max(5%,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);white-space:nowrap}
   #movieLink {bottom:calc(4% + 105px)}
   /* Leave room for the forecast as Airi lowers her head to the cushion. */
@@ -127,9 +129,6 @@
   #settings #touchLink {padding-bottom:0}
   #movieBar {font-size:14px}
   #movieLink {bottom:17%;font-size:12px}
-}
-@media (max-aspect-ratio:4/9) {
-  .movie #townLink {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
   #cinema video,#cinema #still {transition:none!important}

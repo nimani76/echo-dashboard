@@ -1,6 +1,6 @@
 /* Clock, current conditions and the two forecast rows share the room's right edge. */
 main {
-  --glass:linear-gradient(140deg,#1b2339d9,#23233ad1 55%,#2f2134cb);
+  --glass:linear-gradient(140deg,#1b23399e,#23233a94 55%,#2f21349c);
   --edge:1px solid #dceaff40;
   --line:1px solid #dceaff35;
   --panel:22.2em;
@@ -11,7 +11,7 @@ main {
   line-height:1.3;
   font-variant-numeric:tabular-nums;
   color:#f8faff;
-  text-shadow:0 1px 5px #10112e6b;
+  text-shadow:0 1px 4px #10112eaa;
 }
 @media (orientation:landscape) {
   main {
@@ -21,7 +21,7 @@ main {
     border-radius:1.45em;
     padding:.9em 1.16em;
     box-shadow:0 6px 32px #25162f33;
-    backdrop-filter:blur(16px);
+    backdrop-filter:blur(6px);
   }
   .movie #movieBar {right:4%}
   .touch #mode {right:auto;left:calc(4.5% + 8em);font-size:.78em}
@@ -116,7 +116,7 @@ main header,#rain {justify-content:space-between}
     background:var(--glass);
     border:var(--edge);
     border-radius:1.36em;
-    backdrop-filter:blur(16px);
+    backdrop-filter:blur(6px);
   }
   #hourlyRain {margin:.42em 0 .7em;gap:.32em}
   #forecast {padding-top:.62em}
