@@ -72,8 +72,9 @@ main header,#rain {justify-content:space-between}
 .forecast-day .wi {margin:.08em auto .14em}
 /* On squarer screens the right eye moves behind the forecast unless the crop follows Airi. */
 @media (orientation:landscape) and (max-aspect-ratio:8/5) {
-  .movie:not(.clean) #approach {object-position:calc(31% + 25% * var(--follow,0)) center}
-  .movie:not(.clean) #near {object-position:56% center}
+  .movie:not(.clean) #cinema video:not(#take),.movie:not(.clean) #cinema #still {
+    object-position:calc(31% + 25% * var(--follow,0)) center
+  }
 }
 @media (orientation:landscape) and (max-height:440px) {
   main {top:4%;padding:.7em 1em;font-size:min(1.67vw,2.78vh)}
@@ -121,13 +122,13 @@ main header,#rain {justify-content:space-between}
   #forecast {padding-top:.62em}
   #shade {background:linear-gradient(#17162bc9,transparent 36%)}
   .movie #shade {background:linear-gradient(#1f152b80,#20132b66 15%,transparent 28%)}
-  .movie:not(.clean) #cinema video {top:44%;height:min(62%,130vw)}
+  .movie:not(.clean) #cinema video,.movie:not(.clean) #cinema #still {top:44%;height:min(62%,130vw)}
   .touch .outlook {bottom:calc(4% + 109px)}
   .touch .current {top:4%}
   .touch #movieLink {top:calc(4% + 65px);bottom:auto}
 }
 @media (orientation:portrait) and (max-height:720px) {
-  .movie:not(.clean) #cinema video {top:42%;height:59%}
+  .movie:not(.clean) #cinema video,.movie:not(.clean) #cinema #still {top:42%;height:59%}
   .outlook {padding:.55em 1.1em .6em}
   #hourlyRain {margin:.25em 0 .48em}
   #forecast {padding-top:.45em}

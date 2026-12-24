@@ -42,7 +42,12 @@ jobs:
           node --check weather.js
           node --check airi-scene.js
           node --check airi-film/player.js
-          for file in sofa.mp4 approach.mp4 near.mp4 poster.webp player.css; do test -s "airi-film/$file"; done
+          for period in . morning day night; do
+            for file in sofa.mp4 approach.mp4 near.mp4 return.mp4 poster.webp; do
+              test -s "airi-film/$period/$file"
+            done
+          done
+          test -s airi-film/player.css && test -s airi-film/weather.css
           cp -r airi-film public/
           test -s public/star-town.js
           node --check hero_art.js

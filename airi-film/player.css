@@ -1,21 +1,25 @@
 .touch #cinema,.touch #movieBar,.movie #movieLink,
-.movie #sky,.movie #avatar,.movie #effects,.movie nav,.movie #mode,.movie #loading,
+.movie #light,.movie #sky,.movie #avatar,.movie #effects,.movie nav,.movie #mode,.movie #loading,
 .movie.clean #movieBar,.clean #movieLink {display:none}
 
 #movieLink {
   position:absolute;left:4.5%;bottom:16%;background:#28192ebd;
   font-size:.78em;padding:.7em 1.2em;border-radius:100px;
 }
-#cinema,#cinema video {position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+#cinema,#cinema video,#cinema #still {position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
 #cinema {isolation:isolate;background:#482e34}
-#cinema video {object-fit:cover;object-position:31% 50%;opacity:0;pointer-events:none}
+#cinema video,#cinema #still {object-fit:cover;object-position:31% 50%;opacity:0;pointer-events:none}
+#cinema #still {z-index:2;transition:opacity .45s ease}
+#cinema.changing #still {opacity:1;transition:none}
+#cinema[data-state="returning"] #returning,
 #cinema[data-state="sofa"] #sofa,
 #cinema[data-state="approach"] #approach,
 #cinema[data-state="near"] #near,
 #cinema[data-state="take"] #take {opacity:1;z-index:1}
 #cinema.dissolve {--fade:.36s}
-#cinema.dissolve[data-state="approach"] {--fade:.16s}
+#cinema.dissolve[data-state="approach"],#cinema.dissolve[data-state="returning"] {--fade:.16s}
 #cinema.dissolve video {transition:opacity 0s var(--fade)}
+#cinema.dissolve[data-state="returning"] #returning,
 #cinema.dissolve[data-state="approach"] #approach,
 #cinema.dissolve[data-state="sofa"] #sofa,
 #cinema.dissolve[data-state="take"] #take {transition:opacity var(--fade) ease}
@@ -57,7 +61,20 @@
 #settings #closeSettings {font-size:26px;width:44px;text-align:center;padding:0}
 #settings #pickMovie {text-align:center;background:#fff1e7;color:#562d43;border-radius:16px;font-weight:600}
 #settings #fileStatus {font-size:13px;color:#f4d9d5;line-height:1.65}
-#settings #restoreMovie,#settings #changeLight,#settings a {border-top:1px solid #ffffff32}
+#settings #restoreMovie,#settings a {border-top:1px solid #ffffff32}
+#lighting {margin:0 0 1.25em}
+#lighting > div:first-child {display:flex;justify-content:space-between;align-items:center;gap:.5em}
+#lightTitle {font-size:.92em;font-weight:500}
+#lightStatus {font-size:.8em;color:#f4d9d5}
+#changeLight {display:flex;gap:3px;margin-top:.6em;padding:4px;border-radius:16px;background:#190c2266}
+#changeLight button {
+  flex:1;min-width:0;padding:0;border-radius:12px;text-align:center;
+  font-size:.92em;transition:background-color .2s ease
+}
+#changeLight button[aria-pressed="true"] {background:#fcd9c6;color:#55273b;font-weight:600}
+#changeLight button:focus-visible {outline:2px solid #ffc196;outline-offset:2px}
+#cinema #near {--follow:1}
+#cinema #take {--follow:.41}
 @media (orientation:portrait) {
   .movie #shade {background:linear-gradient(225deg,#321529ad,transparent 35%),linear-gradient(0deg,#32152977,transparent 24%)}
   .movie #quiet {left:5%;right:auto;top:4%}
@@ -66,16 +83,14 @@
   #movieLink {bottom:calc(4% + 105px)}
   #cinema::before {
     content:"";position:absolute;inset:-15%;
-    background:linear-gradient(#3f1e37b0,#ca877830 54%,#311726b8),url(poster.webp) 32% center/cover;
+    background:linear-gradient(#3f1e37b0,#ca877830 54%,#311726b8),var(--poster,url(poster.webp)) 32% center/cover;
     filter:blur(25px)
   }
-  #cinema video {
-    height:min(77%,130vw);top:50%;transform:translateY(-50%);object-position:28% 50%;
+  #cinema video,#cinema #still {
+    height:min(77%,130vw);top:50%;transform:translateY(-50%);
+    object-position:calc(18% + 24.5% * var(--follow,0)) center;
     mask-image:linear-gradient(transparent,#000 8%,#000 90%,transparent)
   }
-  #cinema #sofa {object-position:18% center}
-  #cinema #approach {object-position:calc(18% + 24.5% * var(--follow,0)) center}
-  #cinema #near {object-position:42.5% center}
 }
 @media (max-height:520px) and (orientation:landscape) {
   #movieBar {font-size:14px}
@@ -85,5 +100,5 @@
   .movie #townLink {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
-  #cinema video {transition:none!important}
+  #cinema video,#cinema #still {transition:none!important}
 }
