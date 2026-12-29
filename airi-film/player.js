@@ -7,6 +7,8 @@
   const fall = $('fall'), sleep = $('sleep'), wake = $('wake'), stir = $('stir');
   const scenes = [sofa, approach, near, returning];
   const clips = [...scenes, take, fall, sleep, wake, stir];
+  const show5 = document.body.classList.contains('show5');
+  const needsCrop = matchMedia('(max-aspect-ratio: 8/5)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const message = $('movieNote'), file = $('localMovie');
   let current = sofa, localURL = '', pending = null, generation = 0, retry = null;
@@ -15,6 +17,8 @@
   // Portrait framing follows Airi's head. Anchor the crop to the movie clock.
   const sleepCrop = -.32;
   function frameMotion(video) {
+    // The 800 x 480 layout uses a fixed crop, so it needs no per-frame JS.
+    if (show5 && !needsCrop.matches) return;
     const time = video.currentTime;
     const ease = (from, to) => {
       const t = Math.max(0, Math.min(1, (time - from) / (to - from)));
@@ -90,41 +94,106 @@
     const now = Date.now();
     const tick = 60000 - now % 60000;
     clockTimer = setTimeout(() => {
+      if (show5 && !document.hidden) clock();
       sync();
+      if (show5) refreshOvernight();
       scheduleClock();
     }, awakeUntil > now ? Math.min(tick, awakeUntil - now) : tick);
   }
 
-  // Fetch only the active lighting. Do not preload the sleep sequence during the day.
+  // Refresh a long-running kiosk once at 03:00 JST. A fresh page starts
+  // directly in sleep. Don't interrupt interaction, local videos or manual
+  // settings, and leave a working page alone if Pages is unreachable.
+  const openedAt = Date.now();
+  async function refreshOvernight() {
+    const available = () => {
+      const now = Date.now();
+      return now - openedAt >= hourMs && plan().hour === 3 && new Date(now).getUTCMinutes() === 0 &&
+        current === sleep && !pending && !retry && choice === 'auto' && bedUntil <= now && !localURL &&
+        !settings.open && !document.hidden && !document.body.classList.contains('clean') && navigator.onLine;
+    };
+    if (!available()) return;
+    const token = generation;
+    try {
+      const check = await fetch(location.href, {method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout?.(8000)});
+      if (check.ok && !check.redirected && check.headers.get('content-type')?.includes('text/html') &&
+          token === generation && available()) location.reload();
+    } catch { /* Keep playing from the buffer while offline. */ }
+  }
+
+  function roomPath(period) {
+    return 'airi-film/' + (period === 'evening' ? '' : period + '/');
+  }
+  function sceneURL(video, period = cinema.dataset.period, idle = cinema.dataset.idle) {
+    const name = video === sofa ? idle : video === returning ? 'return' : video.id;
+    return roomPath(period) + name + '.mp4';
+  }
+  function source(video, url) {
+    if (video.getAttribute('src') !== url) video.src = url;
+  }
+  // In Show 5 mode even a preload="none" clip stays detached until needed.
   function setRoom({period, idle}, resting = false) {
-    const path = 'airi-film/' + (period.id === 'evening' ? '' : period.id + '/');
     const changed = cinema.dataset.period !== period.id;
     cinema.dataset.period = period.id;
     cinema.dataset.idle = idle;
-    sofa.poster = path + 'poster.webp';
+    sofa.poster = roomPath(period.id) + 'poster.webp';
     cinema.style.setProperty('--poster', 'url("' + sofa.poster + '")');
+    if (show5) return;
     for (const video of scenes) {
       if (video !== sofa && !changed) continue;
       video.preload = resting || ((video === near || video === returning) && current !== near) ? 'none' : 'auto';
-      const name = video === sofa ? idle : video === returning ? 'return' : video.id;
-      video.src = path + name + '.mp4';
+      video.src = sceneURL(video);
     }
   }
   function changeRoom(target) {
     const time = current.currentTime;
     if (current.readyState >= 2) {
+      if (show5) {
+        still.width = current.videoWidth;
+        still.height = current.videoHeight;
+      }
       still.getContext('2d').drawImage(current, 0, 0, still.width, still.height);
       still.style.setProperty('--follow', current === near ? 1 : 0);
       cinema.classList.add('changing');
     }
     const samePose = cinema.dataset.idle === target.idle;
     setRoom(target);
+    if (show5) source(current, sceneURL(current));
     if (time > 0 && samePose) current.currentTime = time;
     show(current, false);
   }
   function loadNight(video, name) {
-    const url = nightPath + name + '.mp4';
-    if (video.getAttribute('src') !== url) video.src = url;
+    source(video, nightPath + name + '.mp4');
+  }
+
+  // Keep the outgoing frame until its crossfade finishes. Detaching src and
+  // calling load() lets WebView return the old decoder and its frame buffers.
+  let settleTimer;
+  function releaseUnused(keep = pending || retry) {
+    for (const video of clips) {
+      if (video === current || video === keep || !video.hasAttribute('src')) continue;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+  function settleScene() {
+    if (pending || retry || document.hidden) return;
+    // Discard the temporary full-screen canvas after the 450 ms lighting fade.
+    if (still.width) still.width = 0;
+    // Only a one-shot clip has a predictable successor. Idle loops stand alone.
+    let next;
+    if (current === approach) next = returnQueued || plan().asleep ? returning : near;
+    if (current === returning || current === wake) next = sofa;
+    if (current === fall || current === stir) next = sleep;
+    releaseUnused(next);
+    if (current === wake) {
+      const target = plan();
+      source(sofa, sceneURL(sofa, target.period.id, target.idle));
+    } else if (next === sleep) {
+      sleep.preload = 'auto';
+      loadNight(sleep, 'sleep');
+    } else if (next) source(next, sceneURL(next));
   }
   function startWake(target) {
     loadNight(wake, target.period.id === 'night' ? 'wake-night' : 'wake');
@@ -170,6 +239,8 @@
       return;
     }
     if (current === near && target.asleep) return show(returning);
+    // At 23:00 go straight from dozing to the blanket, without reopening sofa.mp4.
+    if (show5 && current === sofa && !change && target.asleep) return show(fall);
     if (change || (current === sofa && cinema.dataset.idle !== target.idle)) return changeRoom(target);
     if (current === sofa && target.asleep) show(fall);
   }
@@ -241,9 +312,14 @@
     buttons();
     if (document.hidden) return;
     try {
-      if (video === approach) near.preload = returning.preload = 'auto';
+      if (show5) {
+        clearTimeout(settleTimer);
+        releaseUnused();
+        if (scenes.includes(video)) source(video, sceneURL(video));
+        if (video === take) source(take, localURL);
+      } else if (video === approach) near.preload = returning.preload = 'auto';
       if (video === fall || video === sleep || video === stir) loadNight(video, video.id);
-      if (video === fall || video === sleep) {
+      if ((!show5 && video === fall) || video === sleep) {
         sleep.poster = nightPath + 'sleep.webp';
         sleep.preload = 'auto';
         loadNight(sleep, 'sleep');
@@ -265,6 +341,7 @@
       current = video;
       document.body.classList.toggle('sleeping', sleeping());
       pending = null;
+      if (show5) settleTimer = setTimeout(settleScene, 500);
       buttons();
       sync();
     } catch (error) {
@@ -288,6 +365,10 @@
     if (current === approach) {
       returnQueued = !returnQueued;
       buttons();
+      if (show5) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settleScene, 500);
+      }
     } else if (current === near) show(returning);
     else if (current === sofa) show(hasTake() ? take : approach);
     else if (current === take) show(sofa);
@@ -319,12 +400,25 @@
       if (current === video && !pending && video.hasAttribute('src')) fail(video);
     });
   }
+  if (show5) window.addEventListener('online', () => {
+    if (retry && !document.hidden) show(retry);
+  });
   document.addEventListener('visibilitychange', () => {
+    if (show5 && !document.hidden) {
+      clock();
+      scheduleClock();
+    }
     if (document.hidden) {
       ++generation;
       for (const video of clips) video.pause();
+      if (show5) {
+        clearTimeout(clockTimer);
+        clearTimeout(settleTimer);
+        releaseUnused();
+      }
     } else if (!cinema.dataset.period) sync();
     else if (pending) show(pending);
+    else if (show5 && retry && navigator.onLine) show(retry);
     else if (current.ended) finish();
     else if (!retry) show(current, false);
   });

@@ -79,7 +79,9 @@ body.clean #mode{display:none}
 <link rel="stylesheet" href="airi-film/weather.css?v=3">
 <body>
 <script>
-document.body.className = new URLSearchParams(location.search).get('mode')==='touch'?'touch':'movie';
+const airiParams = new URLSearchParams(location.search);
+const airiMode = airiParams.get('mode');
+document.body.className = airiMode === 'touch' ? 'touch' : airiMode === 'show5' ? 'movie show5' : 'movie';
 </script>
 <section id="cinema" aria-label="Airiのリビング" data-state="sofa">
  <video id="sofa" muted playsinline loop preload="auto"></video>
@@ -169,7 +171,15 @@ function clock(){
  $('date').textContent=(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日 '+'日月火水木金土'[d.getUTCDay()]+'曜日';
  $('clock').textContent=d.toISOString().slice(11,16)
 }
-clock();setInterval(clock,1000);
+clock();
+if(airiMode==='show5'){
+ // The player's minute timer also keeps this clock in sync.
+ $('touchLink').href='?mode=touch&from=show5';
+}else setInterval(clock,1000);
+if(airiMode==='show5'||airiParams.get('from')==='show5'){
+ $('townLink').href='./index.html?from=show5';
+ $('movieLink').href='?mode=show5';
+}
 window.startWeather?.();
 
 $('quiet').onclick=()=>document.body.classList.toggle('clean');
@@ -353,5 +363,5 @@ resume();
 }
 }
 </script>
-<script src="airi-film/player.js?v=5"></script>
+<script src="airi-film/player.js?v=6"></script>
 </body></html>
